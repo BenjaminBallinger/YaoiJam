@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class Monster : MonoBehaviour
 {
+
+    public int strP, intP, moxP, perP;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -12,5 +15,10 @@ public class Monster : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public int[] getPreferences()
+    {
+        return new int[] { strP, intP, moxP, perP };
     }
 }

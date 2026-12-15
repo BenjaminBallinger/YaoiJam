@@ -37,7 +37,7 @@ public class DateRoomScript : MonoBehaviour
     private void DateRolls(GameObject partner1, GameObject partner2)
     {
         int quality = 0;
-        if(partner1.HasComponent<EmployeeManager>() && partner2.HasComponent<EmployeeManager>())
+        if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
@@ -51,7 +51,7 @@ public class DateRoomScript : MonoBehaviour
             }
             finishEmployeeDate(partner1, partner2, quality);
         }
-        else if(partner1.HasComponent<EmployeeManager>() && partner2.HasComponent<MonsterManager>())
+        else if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<Monster>() != null))
         {
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
@@ -65,7 +65,7 @@ public class DateRoomScript : MonoBehaviour
             }
             finishMonsterDate(partner1, partner2, quality);
         }
-        else if(partner1.HasComponent<MonsterManager>() && partner2.HasComponent<EmployeeManager>())
+        else if((partner1.GetComponent<Monster>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
@@ -87,7 +87,7 @@ public class DateRoomScript : MonoBehaviour
         * @param employee2 The second employee.
         * @return The quality of the date, from -10 to 20.
     */
-    private int EmployeeRoll(GameObject employee1, GameObject employee2)
+    private int employeeRoll(GameObject employee1, GameObject employee2)
     {
         int roll = Random.Range(0, 100);
         roll += employee1.GetComponent<EmployeeManager>().getHighestStat();
@@ -114,15 +114,15 @@ public class DateRoomScript : MonoBehaviour
         * @param monster The monster.
         * @return The quality of the date, from -10 to 20.
     */
-    private int MonsterRoll(GameObject employee, GameObject monster)
+    private int monsterRoll(GameObject employee, GameObject monster)
     {
         int roll = Random.Range(0, 100);
-        int employeeStats = employee.GetComponent<EmployeeManager>().getStats();
-        int monsterPrefs = monster.GetComponent<MonsterManager>().getPreferences();
+        int[] employeeStats = employee.GetComponent<EmployeeManager>().getStats();
+        int[] monsterPrefs = monster.GetComponent<Monster>().getPreferences();
 
         for (int i = 0; i < employeeStats.Length; i++)
         {
-            int diff = Math.Abs(employeeStats[i] - monsterPrefs[i]);
+            int diff = Mathf.Abs(employeeStats[i] - monsterPrefs[i]);
             if (diff < 1) roll += 20;
             else if (diff < 2) roll += 10;
             else if (diff < 3) roll += 5;
@@ -143,5 +143,15 @@ public class DateRoomScript : MonoBehaviour
             default:
                 return 20;
         }
+    }
+
+    private void finishEmployeeDate(GameObject employee1, GameObject employee2, int quality)
+    {
+        Debug.Log("Employee Date Finished: " + employee1.name + " and " + employee2.name + " had a date with quality: " + quality);
+    }
+
+    private void finishMonsterDate(GameObject employee, GameObject monster, int quality)
+    {
+        Debug.Log("Monster Date Finished: " + employee.name + " and " + monster.name + " had a date with quality: " + quality);
     }
 }

@@ -18,13 +18,13 @@ public class EmployeeManager : MonoBehaviour
         
     }
 
-    public int[] GetStats()
+    public int[] getStats()
     {
         return new int[] { strength, intelligence, moxie, perception };
     }
 
-    public int GetHighestStat()
+    public int getHighestStat()
     {
-        return Math.Max(Math.Max(strength, intelligence), Math.Max(moxie, perception));
+        return Mathf.Max(Mathf.Max(strength, intelligence), Mathf.Max(moxie, perception));
     }
 }
