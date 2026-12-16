@@ -1,11 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 using static UnityEditor.PlayerSettings;
 
 public class EmployeeManager : MonoBehaviour
 {
     public Vector2 originalPos;
     public int strength, intelligence, moxie, perception;
-    public Sprite characterImage;
+    public Image characterImage;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -6,11 +6,11 @@ using static UnityEditor.PlayerSettings;
 public class DragManager : MonoBehaviour
 {
     public GameObject characterInfo, characterInfoUI;
-    public Image characterImage;
+    public Sprite characterImage;
     public TextMeshProUGUI stats;
     public Vector2 mousePos, pos;
     public LayerMask selectableLayer, dropableLayer;
-    public Collider2D detectedDollider;
+    public Collider2D detectedDollider, currentCollider;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,12 +35,19 @@ public class DragManager : MonoBehaviour
         }
         if (Input.GetMouseButtonUp(0) && detectedDollider != null)
         {
-            Collider2D currentCollider = detectedDollider;
+            currentCollider = detectedDollider;
             mousePos = Input.mousePosition;
             pos = Camera.main.ScreenToWorldPoint(mousePos);
             detectedDollider = Physics2D.OverlapPoint(pos, dropableLayer);
             if (detectedDollider != currentCollider)
             {
+                if (Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.x - currentCollider.gameObject.transform.position.x) < 0.5f && Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.y - currentCollider.gameObject.transform.position.y) < 0.5f)
+                {
+                    characterInfo.SetActive(true);
+                    characterInfoUI.SetActive(true);
+                    characterImage = currentCollider.gameObject.GetComponent<SpriteRenderer>().sprite;
+                    RefreshText();
+                }
                 if (detectedDollider != null)
                 {
                     currentCollider.gameObject.transform.position = detectedDollider.gameObject.transform.position;
@@ -49,23 +56,17 @@ public class DragManager : MonoBehaviour
                 {
                     currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
                 }
+                
                 detectedDollider = null;
-                currentCollider = null;
+                
             }
             else
             {
-                if (Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.x - currentCollider.gameObject.transform.position.x) < 0.5f && Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.y - currentCollider.gameObject.transform.position.y) < 0.5f)
-                {
-                    //This doesn't work yet
-                    print("working");
-                    characterInfo.SetActive(true);
-                    characterInfoUI.SetActive(true);
-                    characterImage.sprite = currentCollider.gameObject.GetComponent<EmployeeManager>().characterImage;
-                    stats.text = "S  I  M  P\r\n" + currentCollider.gameObject.GetComponent<EmployeeManager>().strength+ "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().moxie + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().perception;
-                }
+                print(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.x + " " + currentCollider.gameObject.transform.position.x);
+                
                 currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
                 detectedDollider = null;
-                currentCollider = null;
+                
             }
                 
         }
@@ -74,5 +75,48 @@ public class DragManager : MonoBehaviour
     {
         characterInfo.SetActive(false);
         characterInfoUI.SetActive(false);
+    }
+    
+    //In all these comments, then math of how fast the money goes up needs to be better
+
+    public void IncreaseStrength()
+    {
+        //Put an if statment hereto check if you can money => 10 * the statnumber * 1.5f
+        if (currentCollider != null)
+        {
+            currentCollider.gameObject.GetComponent<EmployeeManager>().strength++;
+            RefreshText();
+        }
+    }
+    public void IncreaseInt()
+    {
+        //Put an if statment hereto check if you can money => 10 * the statnumber * 1.5f
+        if (currentCollider != null)
+        {
+            currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence++;
+            RefreshText();
+        }
+    }
+    public void IncreaseMoxie()
+    {
+        //Put an if statment hereto check if you can money => 10 * the statnumber * 1.5f
+        if (currentCollider != null)
+        {
+            currentCollider.gameObject.GetComponent<EmployeeManager>().moxie++;
+            RefreshText();
+        }
+    }
+    public void IncreasePerseption()
+    {
+        //Put an if statment hereto check if you can money => 10 * the statnumber * 1.5f
+        if (currentCollider != null)
+        {
+            currentCollider.gameObject.GetComponent<EmployeeManager>().perception++;
+            RefreshText();
+        }
+    }
+    public void RefreshText()
+    {
+        stats.text = "S  I  M  P\r\n" + currentCollider.gameObject.GetComponent<EmployeeManager>().strength + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().moxie + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().perception;
     }
 }
