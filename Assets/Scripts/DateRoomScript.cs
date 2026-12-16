@@ -1,4 +1,7 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 
 public class DateRoomScript : MonoBehaviour
 {
@@ -6,18 +9,25 @@ public class DateRoomScript : MonoBehaviour
 
     public GameObject image;
     public Canvas canvas;
-    public GameObject lockButton;
+    public GameObject lockButton, startButton;
+    public TMP_Text lockButtonText;
 
     private GameObject partner1, partner2;
 
     public const int NUM_OF_ROLLS = 10;
 
+    public int roomCost;
+
+    public bool activeDate = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         image = transform.Find("Image").gameObject;
-        canvas = transform.Find("DateRoomCanvas").GetComponent<Canvas>();
         lockButton = canvas.GetComponent<RectTransform>().Find("LockButton").gameObject;
+        lockButtonText = lockButton.GetComponent<RectTransform>().Find("Text").GetComponent<TMP_Text>();
+        lockButtonText.text = "$" +roomCost.ToString();
+        startButton = canvas.GetComponent<RectTransform>().Find("StartDateButton").gameObject;
     }
 
     // Update is called once per frame
@@ -28,6 +38,7 @@ public class DateRoomScript : MonoBehaviour
 
     public void UnlockRoom()
     {
+        
         unlocked = true;
         image.SetActive(true);
         lockButton.SetActive(false);
@@ -40,6 +51,7 @@ public class DateRoomScript : MonoBehaviour
     */
     private void DateRolls()
     {
+        activeDate = true;
         int quality = 0;
         if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
@@ -47,11 +59,7 @@ public class DateRoomScript : MonoBehaviour
             {
                 int employeeRollResult = employeeRoll();
                 quality += employeeRollResult;
-                if(quality < 0)
-                { quality = 0;
-                } else if (quality > 100)
-                { quality = 100;
-                }
+                quality = Mathf.Clamp(quality, 0, 100);
             }
             finishEmployeeDate(quality);
         }
@@ -61,11 +69,7 @@ public class DateRoomScript : MonoBehaviour
             {
                 int monsterRollResult = monsterRoll();
                 quality += monsterRollResult;
-                if(quality < 0)
-                { quality = 0;
-                } else if (quality > 100)
-                { quality = 100;
-                }
+                quality = Mathf.Clamp(quality, 0, 100);
             }
             finishMonsterDate(quality);
         }
@@ -75,14 +79,11 @@ public class DateRoomScript : MonoBehaviour
             {
                 int monsterRollResult = monsterRoll();
                 quality += monsterRollResult;
-                if(quality < 0)
-                { quality = 0;
-                } else if (quality > 100)
-                { quality = 100;
-                }
+                quality = Mathf.Clamp(quality, 0, 100);
             }
             finishMonsterDate(quality);
         }
+        activeDate = false;
     }
 
     /**
@@ -169,6 +170,26 @@ public class DateRoomScript : MonoBehaviour
         } else
         {
             Debug.Log("Date Room is full");
+        }
+
+        if(partner1 != null && partner2 != null)
+        {
+            startButton.SetActive(true);
+        }
+    }
+
+    IEnumerator clearSlot(int slot)
+    {
+        yield return new WaitForSeconds(5);
+        if(activeDate == false) {
+            if(slot == 1) {
+                partner1 = null;
+                //return partner to their normal place
+            }
+            else {
+                partner2 = null;
+                //return partner to their normal place
+            }
         }
     }
 

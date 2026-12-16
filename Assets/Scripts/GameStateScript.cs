@@ -1,0 +1,33 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+public class GameStateScript : MonoBehaviour
+{
+
+    public int money;
+    public GameObject infoCanvas;
+    public GameObject rumorBar;
+    public TMP_Text moneyText;
+
+    public float rumorProgress;
+    public float rumorSpeed;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        money = 1;
+        rumorProgress = 0;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        rumorProgress += rumorSpeed * Time.deltaTime;
+        Debug.Log(Time.deltaTime);
+        rumorProgress = Mathf.Clamp(rumorProgress, 0, 100);
+        money = Mathf.Clamp(money, 0, int.MaxValue);
+        moneyText.text = "Money: $" + money.ToString();
+        rumorBar.GetComponent<Slider>().value = rumorProgress;
+    }
+}
