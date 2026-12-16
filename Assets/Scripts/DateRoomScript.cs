@@ -4,8 +4,11 @@ public class DateRoomScript : MonoBehaviour
 {
     public bool unlocked;
 
-    private GameObject image;
-    private GameObject lock_image;
+    public GameObject image;
+    public Canvas canvas;
+    public GameObject lockButton;
+
+    private GameObject partner1, partner2;
 
     public const int NUM_OF_ROLLS = 10;
 
@@ -13,7 +16,8 @@ public class DateRoomScript : MonoBehaviour
     void Start()
     {
         image = transform.Find("Image").gameObject;
-        lock_image = transform.Find("LockImage").gameObject;
+        canvas = transform.Find("DateRoomCanvas").GetComponent<Canvas>();
+        lockButton = canvas.GetComponent<RectTransform>().Find("LockButton").gameObject;
     }
 
     // Update is called once per frame
@@ -26,7 +30,7 @@ public class DateRoomScript : MonoBehaviour
     {
         unlocked = true;
         image.SetActive(true);
-        lock_image.SetActive(false);
+        lockButton.SetActive(false);
     }
 
     /**
@@ -34,14 +38,14 @@ public class DateRoomScript : MonoBehaviour
         * @param partner1 The first partner.
         * @param partner2 The second partner.
     */
-    private void DateRolls(GameObject partner1, GameObject partner2)
+    private void DateRolls()
     {
         int quality = 0;
         if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
-                int employeeRollResult = employeeRoll(partner1, partner2);
+                int employeeRollResult = employeeRoll();
                 quality += employeeRollResult;
                 if(quality < 0)
                 { quality = 0;
@@ -49,13 +53,13 @@ public class DateRoomScript : MonoBehaviour
                 { quality = 100;
                 }
             }
-            finishEmployeeDate(partner1, partner2, quality);
+            finishEmployeeDate(quality);
         }
         else if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<Monster>() != null))
         {
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
-                int monsterRollResult = monsterRoll(partner1, partner2);
+                int monsterRollResult = monsterRoll();
                 quality += monsterRollResult;
                 if(quality < 0)
                 { quality = 0;
@@ -63,13 +67,13 @@ public class DateRoomScript : MonoBehaviour
                 { quality = 100;
                 }
             }
-            finishMonsterDate(partner1, partner2, quality);
+            finishMonsterDate(quality);
         }
         else if((partner1.GetComponent<Monster>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
-                int monsterRollResult = monsterRoll(partner2, partner1);
+                int monsterRollResult = monsterRoll();
                 quality += monsterRollResult;
                 if(quality < 0)
                 { quality = 0;
@@ -77,7 +81,7 @@ public class DateRoomScript : MonoBehaviour
                 { quality = 100;
                 }
             }
-            finishMonsterDate(partner2, partner1, quality);
+            finishMonsterDate(quality);
         }
     }
 
@@ -87,11 +91,11 @@ public class DateRoomScript : MonoBehaviour
         * @param employee2 The second employee.
         * @return The quality of the date, from -10 to 20.
     */
-    private int employeeRoll(GameObject employee1, GameObject employee2)
+    private int employeeRoll()
     {
         int roll = Random.Range(0, 100);
-        roll += employee1.GetComponent<EmployeeManager>().getHighestStat();
-        roll += employee2.GetComponent<EmployeeManager>().getHighestStat();
+        roll += partner1.GetComponent<EmployeeManager>().getHighestStat();
+        roll += partner2.GetComponent<EmployeeManager>().getHighestStat();
 
         switch (roll)
         {
@@ -114,11 +118,11 @@ public class DateRoomScript : MonoBehaviour
         * @param monster The monster.
         * @return The quality of the date, from -10 to 20.
     */
-    private int monsterRoll(GameObject employee, GameObject monster)
+    private int monsterRoll()
     {
         int roll = Random.Range(0, 100);
-        int[] employeeStats = employee.GetComponent<EmployeeManager>().getStats();
-        int[] monsterPrefs = monster.GetComponent<Monster>().getPreferences();
+        int[] employeeStats = partner1.GetComponent<EmployeeManager>().getStats();
+        int[] monsterPrefs = partner2.GetComponent<Monster>().getPreferences();
 
         for (int i = 0; i < employeeStats.Length; i++)
         {
@@ -145,13 +149,36 @@ public class DateRoomScript : MonoBehaviour
         }
     }
 
-    private void finishEmployeeDate(GameObject employee1, GameObject employee2, int quality)
+    public void addDatePartner(GameObject partner)
     {
-        Debug.Log("Employee Date Finished: " + employee1.name + " and " + employee2.name + " had a date with quality: " + quality);
+        if (partner1 == null)
+        {
+            if((partner2.GetComponent<EmployeeManager>() != null || partner2 == null) || partner.GetComponent<EmployeeManager>() != null)
+            {
+                partner1 = partner;
+                DateRolls();
+            }
+        }
+        else if (partner2 == null)
+        {
+            if(partner1.GetComponent<EmployeeManager>() != null || partner.GetComponent<EmployeeManager>() != null)
+            {
+                partner2 = partner;
+                DateRolls();
+            }
+        } else
+        {
+            Debug.Log("Date Room is full");
+        }
     }
 
-    private void finishMonsterDate(GameObject employee, GameObject monster, int quality)
+    private void finishEmployeeDate(int quality)
     {
-        Debug.Log("Monster Date Finished: " + employee.name + " and " + monster.name + " had a date with quality: " + quality);
+        Debug.Log("Employee Date Finished: " + partner1.name + ", " + partner2.name + " quality: " + quality);
+    }
+
+    private void finishMonsterDate(int quality)
+    {
+        Debug.Log("Monster Date Finished: " + partner1.name + ", " + partner2.name + " quality: " + quality);
     }
 }
