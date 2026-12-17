@@ -7,16 +7,19 @@ public class DateRoomScript : MonoBehaviour
 {
     public bool unlocked;
 
-    public GameObject image;
+    public GameObject image, gameStateObject;
+    private GameStateScript gameStateScript;
     public Canvas canvas;
-    public GameObject lockButton, startButton;
-    public TMP_Text lockButtonText;
+    public GameObject lockButton, startButton, finishButton;
+    public TMP_Text lockButtonText, moneyRewardText, rumorRewardText;
 
-    private GameObject partner1, partner2;
+    public GameObject partner1, partner2;
 
     public const int NUM_OF_ROLLS = 10;
 
     public int roomCost;
+
+    private int quality, moneyReward, rumorReward;
 
     public bool activeDate = false;
 
@@ -28,6 +31,13 @@ public class DateRoomScript : MonoBehaviour
         lockButtonText = lockButton.GetComponent<RectTransform>().Find("Text").GetComponent<TMP_Text>();
         lockButtonText.text = "$" +roomCost.ToString();
         startButton = canvas.GetComponent<RectTransform>().Find("StartDateButton").gameObject;
+        finishButton = canvas.GetComponent<RectTransform>().Find("FinishDateButton").gameObject;
+        moneyRewardText = finishButton.GetComponent<RectTransform>().Find("MoneyReward").GetComponent<TMP_Text>();
+        rumorRewardText = finishButton.GetComponent<RectTransform>().Find("RumorReward").GetComponent<TMP_Text>();
+        gameStateScript = gameStateObject.GetComponent<GameStateScript>();
+
+        quality = 1;
+        unlockFinishButton();
     }
 
     // Update is called once per frame
@@ -52,7 +62,7 @@ public class DateRoomScript : MonoBehaviour
     private void DateRolls()
     {
         activeDate = true;
-        int quality = 0;
+        quality = 0;
         if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
             for(int i = 0; i < NUM_OF_ROLLS; i++)
@@ -61,7 +71,7 @@ public class DateRoomScript : MonoBehaviour
                 quality += employeeRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
             }
-            finishEmployeeDate(quality);
+            unlockFinishButton();
         }
         else if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<Monster>() != null))
         {
@@ -71,7 +81,7 @@ public class DateRoomScript : MonoBehaviour
                 quality += monsterRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
             }
-            finishMonsterDate(quality);
+            unlockFinishButton();
         }
         else if((partner1.GetComponent<Monster>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
@@ -81,15 +91,13 @@ public class DateRoomScript : MonoBehaviour
                 quality += monsterRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
             }
-            finishMonsterDate(quality);
+            unlockFinishButton();
         }
         activeDate = false;
     }
 
     /**
         * Rolls for the quality of a date between two employees.
-        * @param employee1 The first employee.
-        * @param employee2 The second employee.
         * @return The quality of the date, from -10 to 20.
     */
     private int employeeRoll()
@@ -115,8 +123,6 @@ public class DateRoomScript : MonoBehaviour
 
     /**
         * Rolls for the quality of a date between an employee and a monster.
-        * @param employee The employee.
-        * @param monster The monster.
         * @return The quality of the date, from -10 to 20.
     */
     private int monsterRoll()
@@ -193,13 +199,33 @@ public class DateRoomScript : MonoBehaviour
         }
     }
 
-    private void finishEmployeeDate(int quality)
+    private void unlockFinishButton()
     {
-        Debug.Log("Employee Date Finished: " + partner1.name + ", " + partner2.name + " quality: " + quality);
+        calculateReward();
+        moneyRewardText.text = "Money Earned: $" + moneyReward.ToString();
+        rumorRewardText.text = "Rumors Silenced: " + rumorReward.ToString();
+        finishButton.SetActive(true);
     }
 
-    private void finishMonsterDate(int quality)
+    public void endDate()
     {
-        Debug.Log("Monster Date Finished: " + partner1.name + ", " + partner2.name + " quality: " + quality);
+        /*if(partner1.GetComponent<EmployeeManager>() == null)
+        {
+            // call monster for gimmicks & give monster bonuses
+        } else if(partner2.GetComponent<EmployeeManager>() == null)
+        {
+            // call monster for gimmicks & give monster bonuses
+        } */
+        gameStateScript.money += moneyReward;
+        gameStateScript.rumorProgress -= rumorReward;
+        finishButton.SetActive(false);
+        clearSlot(1);
+        clearSlot(2);
+    }
+
+    private void calculateReward()
+    {
+        moneyReward = quality * 10; //placeholder value, will be changed to a more complex formula later
+        rumorReward = quality * 5;
     }
 }

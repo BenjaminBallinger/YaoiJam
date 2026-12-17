@@ -24,7 +24,6 @@ public class GameStateScript : MonoBehaviour
     void Update()
     {
         rumorProgress += rumorSpeed * Time.deltaTime;
-        Debug.Log(Time.deltaTime);
         rumorProgress = Mathf.Clamp(rumorProgress, 0, 100);
         money = Mathf.Clamp(money, 0, int.MaxValue);
         moneyText.text = "Money: $" + money.ToString();
