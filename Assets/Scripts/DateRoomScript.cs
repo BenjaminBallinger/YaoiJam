@@ -6,12 +6,15 @@ using TMPro;
 public class DateRoomScript : MonoBehaviour
 {
     public bool unlocked;
-
     public GameObject image, gameStateObject;
     private GameStateScript gameStateScript;
     public Canvas canvas;
     public GameObject lockButton, startButton, finishButton;
-    public TMP_Text lockButtonText, moneyRewardText, rumorRewardText, qualityText;
+    public TMP_Text lockButtonText, moneyRewardText, rumorRewardText, qualityText, splashText;
+
+    private string[] positiveSplash = new string[] { "Things are going swimmingly", "They seem to be hitting it off pretty well", "Love is in the air!", "*Kissy Faces*", "<3"};
+    private string[] neutralSplash = new string[] { "They’re certainly in the date room together…", "How is the date going, you ask? Well, it’s going", "They’re not tearing each other’s faces off, but they’re not exactly making love either"};
+    private string[] negativeSplash = new string[] {"Oh, yikes… that’s not…", "Should we stop them?", "You hear a loud scuffling noise coming from the date room. It’s probably fine… *screams of terror*"};
 
     public GameObject partner1, partner2;
 
@@ -20,6 +23,7 @@ public class DateRoomScript : MonoBehaviour
     public int roomCost;
 
     private int quality, moneyReward, rumorReward;
+    private bool splashing = false;
 
     public bool activeDate = false;
 
@@ -35,6 +39,7 @@ public class DateRoomScript : MonoBehaviour
         moneyRewardText = finishButton.GetComponent<RectTransform>().Find("MoneyReward").GetComponent<TMP_Text>();
         rumorRewardText = finishButton.GetComponent<RectTransform>().Find("RumorReward").GetComponent<TMP_Text>();
         qualityText = canvas.GetComponent<RectTransform>().Find("QualityLabel").GetComponent<TMP_Text>();
+        splashText = canvas.GetComponent<RectTransform>().Find("SplashText").GetComponent<TMP_Text>();
         gameStateScript = gameStateObject.GetComponent<GameStateScript>();
 
         if(unlocked)
@@ -127,10 +132,26 @@ public class DateRoomScript : MonoBehaviour
     private int employeeRoll()
     {
         int roll = Random.Range(0, 100);
-        Debug.Log("Roll: " + roll);
         roll += partner1.GetComponent<EmployeeManager>().getHighestStat();
         roll += partner2.GetComponent<EmployeeManager>().getHighestStat();
-        Debug.Log("Roll + bonus: " + roll);
+        Debug.Log("roll " + roll);
+        if(roll%10 == 0 && !splashing)
+        {
+            Debug.Log("splash text");
+            if(roll > 60)
+            {
+                splashText.text = positiveSplash[Random.Range(0, positiveSplash.Length)];
+            }
+            else if(roll < 40)
+            {
+                splashText.text = negativeSplash[Random.Range(0, negativeSplash.Length)];
+            }
+            else
+            {
+                splashText.text = neutralSplash[Random.Range(0, neutralSplash.Length)];
+            }
+            StartCoroutine(playSplashText());
+        }
         switch (roll)
         {
             case int n when (n < 20):
@@ -165,6 +186,23 @@ public class DateRoomScript : MonoBehaviour
             else if (diff < 4) roll += 1;
             else if (diff > 5) roll -= 5;
         }
+        if(roll%10 == 0 && splashing)
+        {
+            Debug.Log("splash text");
+            if(roll > 60)
+            {
+                splashText.text = positiveSplash[Random.Range(0, positiveSplash.Length)];
+
+            }
+            else if(roll < 40)
+            {
+                splashText.text = negativeSplash[Random.Range(0, negativeSplash.Length)];
+            }
+            else
+            {
+                splashText.text = neutralSplash[Random.Range(0, neutralSplash.Length)];
+            }
+        }
 
         switch (roll)
         {
@@ -179,6 +217,26 @@ public class DateRoomScript : MonoBehaviour
             default:
                 return 10;
         }
+    }
+
+    IEnumerator playSplashText()
+    {
+        splashing = true;
+        splashText.gameObject.SetActive(true);
+        splashText.color = new Color(splashText.color.r, splashText.color.g, splashText.color.b, 0f);
+        for(int i = 0; i < 10; i++)
+        {
+            splashText.color = new Color(splashText.color.r, splashText.color.g, splashText.color.b, splashText.color.a + 0.1f);
+            yield return new WaitForSeconds(0.1f);
+        }
+        yield return new WaitForSeconds(3f);
+        for(int i = 0; i < 10; i++)
+        {
+            splashText.color = new Color(splashText.color.r, splashText.color.g, splashText.color.b, splashText.color.a - 0.1f);
+            yield return new WaitForSeconds(0.1f);
+        }
+        splashText.gameObject.SetActive(false);
+        splashing = false;
     }
 
     public void addDatePartner(GameObject partner)
@@ -213,9 +271,8 @@ public class DateRoomScript : MonoBehaviour
         }
     }
 
-    IEnumerator clearSlot(int slot)
+    private void clearSlot(int slot)
     {
-        yield return new WaitForSeconds(5);
         if(activeDate == false) {
             if(slot == 1) {
                 startButton.SetActive(false);
@@ -247,6 +304,7 @@ public class DateRoomScript : MonoBehaviour
     private void unlockFinishButton()
     {
         calculateReward();
+        splashText.gameObject.SetActive(false);
         moneyRewardText.text = "Money Earned: $" + moneyReward.ToString();
         rumorRewardText.text = "Rumors Silenced: " + rumorReward.ToString();
         finishButton.SetActive(true);
@@ -266,11 +324,38 @@ public class DateRoomScript : MonoBehaviour
         finishButton.SetActive(false);
         qualityText.gameObject.SetActive(false);
         activeDate = false;
+        clearSlot(1);
+        clearSlot(2);
     }
 
     private void calculateReward()
     {
-        moneyReward = quality * 10; //placeholder value, will be changed to a more complex formula later
-        rumorReward = quality * 5;
+        if(partner1.GetComponent<EmployeeManager>() != null && partner2.GetComponent<EmployeeManager>() != null)
+        {
+            switch (quality)
+            {
+                rumorReward = 0;
+                case int n when (n < 20):
+                    moneyReward = 0;
+                    break;
+                case int n when (n < 40):
+                    moneyReward = 100;
+                    break;
+                case int n when (n < 60):
+                    moneyReward = 250;
+                    break;
+                case int n when (n < 80):
+                    moneyReward = 500;
+                    break;
+                default:
+                    moneyReward = 1000;
+                    break;
+            }
+        }
+        else
+        {
+            moneyReward = ((quality/10)%10) * 250;
+            rumorReward = quality / 5;
+        }
     }
 }
