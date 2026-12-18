@@ -118,5 +118,6 @@ public class DragManager : MonoBehaviour
     public void RefreshText()
     {
         stats.text = "S  I  M  P\r\n" + currentCollider.gameObject.GetComponent<EmployeeManager>().strength + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().moxie + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().perception;
+        currentCollider.gameObject.GetComponent<EmployeeManager>().refreshText();
     }
 }

@@ -341,6 +341,7 @@ MonoBehaviour:
   intelligence: 1
   moxie: 1
   perception: 1
+  employeeText: {fileID: 0}
   characterImage: {fileID: 0}
 --- !u!50 &24128103
 Rigidbody2D:
@@ -2390,6 +2391,7 @@ MonoBehaviour:
   intelligence: 1
   moxie: 1
   perception: 1
+  employeeText: {fileID: 0}
   characterImage: {fileID: 0}
 --- !u!50 &1072506954
 Rigidbody2D:
@@ -3145,7 +3147,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 2
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 23077810}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -3210,6 +3212,7 @@ MonoBehaviour:
   intelligence: 1
   moxie: 1
   perception: 1
+  employeeText: {fileID: 1691811871}
   characterImage: {fileID: 0}
 --- !u!50 &1451308227
 Rigidbody2D:
@@ -4519,6 +4522,7 @@ MonoBehaviour:
   intelligence: 1
   moxie: 1
   perception: 1
+  employeeText: {fileID: 0}
   characterImage: {fileID: 0}
 --- !u!50 &2137946347
 Rigidbody2D:

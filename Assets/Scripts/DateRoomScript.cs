@@ -11,7 +11,7 @@ public class DateRoomScript : MonoBehaviour
     private GameStateScript gameStateScript;
     public Canvas canvas;
     public GameObject lockButton, startButton, finishButton;
-    public TMP_Text lockButtonText, moneyRewardText, rumorRewardText;
+    public TMP_Text lockButtonText, moneyRewardText, rumorRewardText, qualityText;
 
     public GameObject partner1, partner2;
 
@@ -34,10 +34,22 @@ public class DateRoomScript : MonoBehaviour
         finishButton = canvas.GetComponent<RectTransform>().Find("FinishDateButton").gameObject;
         moneyRewardText = finishButton.GetComponent<RectTransform>().Find("MoneyReward").GetComponent<TMP_Text>();
         rumorRewardText = finishButton.GetComponent<RectTransform>().Find("RumorReward").GetComponent<TMP_Text>();
+        qualityText = finishButton.GetComponent<RectTransform>().Find("QualityLabel").GetComponent<TMP_Text>();
         gameStateScript = gameStateObject.GetComponent<GameStateScript>();
 
-        quality = 1;
-        unlockFinishButton();
+        if(unlocked)
+        {
+            image.SetActive(true);
+            lockButton.SetActive(false);
+            qualityText.gameObject.SetActive(false);
+            
+
+        }
+        else
+        {
+            image.SetActive(false);
+            lockButton.SetActive(true);
+        }
     }
 
     // Update is called once per frame
@@ -48,10 +60,13 @@ public class DateRoomScript : MonoBehaviour
 
     public void UnlockRoom()
     {
-        
-        unlocked = true;
-        image.SetActive(true);
-        lockButton.SetActive(false);
+        if(gameStateScript.money >= roomCost)
+        {
+            gameStateScript.money -= roomCost;
+            unlocked = true;
+            image.SetActive(true);
+            lockButton.SetActive(false);
+        }
     }
 
     /**
@@ -59,10 +74,12 @@ public class DateRoomScript : MonoBehaviour
         * @param partner1 The first partner.
         * @param partner2 The second partner.
     */
-    private void DateRolls()
+    IEnumerator DateRolls()
     {
         activeDate = true;
-        quality = 0;
+        quality = 50;
+        qualityText.text = quality.ToString() + "%";
+        qualityText.gameObject.SetActive(true);
         if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
             for(int i = 0; i < NUM_OF_ROLLS; i++)
@@ -70,6 +87,8 @@ public class DateRoomScript : MonoBehaviour
                 int employeeRollResult = employeeRoll();
                 quality += employeeRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
+                yield return new WaitForSeconds(1f);
+                qualityText.text = quality.ToString() + "%";
             }
             unlockFinishButton();
         }
@@ -80,6 +99,8 @@ public class DateRoomScript : MonoBehaviour
                 int monsterRollResult = monsterRoll();
                 quality += monsterRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
+                yield return new WaitForSeconds(1f);
+                qualityText.text = quality.ToString() + "%";
             }
             unlockFinishButton();
         }
@@ -90,6 +111,8 @@ public class DateRoomScript : MonoBehaviour
                 int monsterRollResult = monsterRoll();
                 quality += monsterRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
+                yield return new WaitForSeconds(1f);
+                qualityText.text = quality.ToString() + "%";
             }
             unlockFinishButton();
         }
@@ -111,13 +134,13 @@ public class DateRoomScript : MonoBehaviour
             case int n when (n < 20):
                 return -10;
             case int n when (n < 40):
-                return 0;
+                return -5;
             case int n when (n < 60):
-                return 5;
+                return 0;
             case int n when (n < 80):
-                return 10;
+                return 5;
             default:
-                return 20;
+                return 10;
         }
     }
 
@@ -146,13 +169,13 @@ public class DateRoomScript : MonoBehaviour
             case int n when (n < 20):
                 return -10;
             case int n when (n < 40):
-                return 0;
+                return -5;
             case int n when (n < 60):
-                return 5;
+                return 0;
             case int n when (n < 80):
-                return 10;
+                return 5;
             default:
-                return 20;
+                return 10;
         }
     }
 
@@ -163,7 +186,7 @@ public class DateRoomScript : MonoBehaviour
             if((partner2.GetComponent<EmployeeManager>() != null || partner2 == null) || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner1 = partner;
-                DateRolls();
+                StartCoroutine(DateRolls());
             }
         }
         else if (partner2 == null)
@@ -171,7 +194,7 @@ public class DateRoomScript : MonoBehaviour
             if(partner1.GetComponent<EmployeeManager>() != null || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner2 = partner;
-                DateRolls();
+                StartCoroutine(DateRolls());
             }
         } else
         {
@@ -219,8 +242,8 @@ public class DateRoomScript : MonoBehaviour
         gameStateScript.money += moneyReward;
         gameStateScript.rumorProgress -= rumorReward;
         finishButton.SetActive(false);
-        clearSlot(1);
-        clearSlot(2);
+        qualityText.gameObject.SetActive(false);
+        activeDate = false;
     }
 
     private void calculateReward()
