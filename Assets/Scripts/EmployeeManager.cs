@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,8 +9,20 @@ public class EmployeeManager : MonoBehaviour
 {
     public Vector2 originalPos;
     public int strength, intelligence, moxie, perception;
-    public TMP_Text employeeText;
-    public Image characterImage;
+    public TMP_Text employeeText, employeeName;
+    public Sprite characterImage;
+    public GameStateScript gameStateScript;
+    public List<string> firstNames = new List<string>()
+    {
+        "Ben ", "Joe ", "Yo ", "Warner ", "Bruno ", "Kyle ", "James ", "Michael ", "John ", "William ", "Jeffrey ", "Arthur ", "Billy "
+    };
+    public List<string> lastNames = new List<string>()
+    {
+        "Jammin", "Mars", "Gurt", "Ballinger", "Burgess", "Barko", "Thornwood", "Doe", "Bobaguard", "Ilikemenderman", "Keeper", "Fellow"
+    };
+    public List<Sprite> charcterImages = new List<Sprite>();
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,5 +53,14 @@ public class EmployeeManager : MonoBehaviour
     public void returnToSlot()
     {
         transform.position = originalPos;
+    }
+    public void StartUp()
+    {
+        int randomNum1 = Random.Range(0, firstNames.Count);
+        int randomNum2 = Random.Range(0, lastNames.Count);
+        int randomNum3 = Random.Range(0, charcterImages.Count);
+        employeeName.text = firstNames[randomNum1] + lastNames[randomNum2];
+        characterImage = charcterImages[randomNum3];
+        this.gameObject.GetComponent<SpriteRenderer>().sprite = characterImage;
     }
 }

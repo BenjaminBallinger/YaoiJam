@@ -6,7 +6,8 @@ using static UnityEditor.PlayerSettings;
 public class DragManager : MonoBehaviour
 {
     public GameObject characterInfo, characterInfoUI;
-    public Sprite characterImage;
+    public GameObject characterImage;
+    public TextMeshProUGUI empName;
     public TextMeshProUGUI stats;
     public Vector2 mousePos, pos;
     public LayerMask selectableLayer, dropableLayer;
@@ -45,7 +46,8 @@ public class DragManager : MonoBehaviour
                 {
                     characterInfo.SetActive(true);
                     characterInfoUI.SetActive(true);
-                    characterImage = currentCollider.gameObject.GetComponent<SpriteRenderer>().sprite;
+                    characterImage.GetComponent<SpriteRenderer>().sprite = currentCollider.gameObject.GetComponent<EmployeeManager>().characterImage;
+                    empName.text = currentCollider.gameObject.GetComponent<EmployeeManager>().employeeName.text;
                     RefreshText();
                 }
                 if (detectedDollider != null)
