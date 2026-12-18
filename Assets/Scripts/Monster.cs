@@ -21,4 +21,9 @@ public class Monster : MonoBehaviour
     {
         return new int[] { strP, intP, moxP, perP };
     }
+
+    public void returnToSlot()
+    {
+        //transform.position = GetComponent<DragManager>().pos;
+    }
 }

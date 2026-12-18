@@ -34,7 +34,7 @@ public class DateRoomScript : MonoBehaviour
         finishButton = canvas.GetComponent<RectTransform>().Find("FinishDateButton").gameObject;
         moneyRewardText = finishButton.GetComponent<RectTransform>().Find("MoneyReward").GetComponent<TMP_Text>();
         rumorRewardText = finishButton.GetComponent<RectTransform>().Find("RumorReward").GetComponent<TMP_Text>();
-        qualityText = finishButton.GetComponent<RectTransform>().Find("QualityLabel").GetComponent<TMP_Text>();
+        qualityText = canvas.GetComponent<RectTransform>().Find("QualityLabel").GetComponent<TMP_Text>();
         gameStateScript = gameStateObject.GetComponent<GameStateScript>();
 
         if(unlocked)
@@ -42,8 +42,9 @@ public class DateRoomScript : MonoBehaviour
             image.SetActive(true);
             lockButton.SetActive(false);
             qualityText.gameObject.SetActive(false);
+            finishButton.SetActive(false);
             
-
+            startButton.SetActive(true);
         }
         else
         {
@@ -126,9 +127,10 @@ public class DateRoomScript : MonoBehaviour
     private int employeeRoll()
     {
         int roll = Random.Range(0, 100);
+        Debug.Log("Roll: " + roll);
         roll += partner1.GetComponent<EmployeeManager>().getHighestStat();
         roll += partner2.GetComponent<EmployeeManager>().getHighestStat();
-
+        Debug.Log("Roll + bonus: " + roll);
         switch (roll)
         {
             case int n when (n < 20):
@@ -186,7 +188,7 @@ public class DateRoomScript : MonoBehaviour
             if((partner2.GetComponent<EmployeeManager>() != null || partner2 == null) || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner1 = partner;
-                StartCoroutine(DateRolls());
+                startButton.SetActive(true);
             }
         }
         else if (partner2 == null)
@@ -194,16 +196,20 @@ public class DateRoomScript : MonoBehaviour
             if(partner1.GetComponent<EmployeeManager>() != null || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner2 = partner;
-                StartCoroutine(DateRolls());
+                startButton.SetActive(true);
             }
         } else
         {
             Debug.Log("Date Room is full");
         }
+    }
 
+    public void startDate()
+    {
         if(partner1 != null && partner2 != null)
         {
-            startButton.SetActive(true);
+            startButton.SetActive(false);
+            StartCoroutine(DateRolls());
         }
     }
 
@@ -212,10 +218,26 @@ public class DateRoomScript : MonoBehaviour
         yield return new WaitForSeconds(5);
         if(activeDate == false) {
             if(slot == 1) {
+                startButton.SetActive(false);
+                if(partner1.GetComponent<EmployeeManager>() != null)
+                {
+                    partner1.GetComponent<EmployeeManager>().returnToSlot();
+                } else
+                {
+                    partner1.GetComponent<Monster>().returnToSlot();
+                }
                 partner1 = null;
                 //return partner to their normal place
             }
             else {
+                startButton.SetActive(false);
+                if(partner2.GetComponent<EmployeeManager>() != null)
+                {
+                    partner2.GetComponent<EmployeeManager>().returnToSlot();
+                } else
+                {
+                    partner2.GetComponent<Monster>().returnToSlot();
+                }
                 partner2 = null;
                 //return partner to their normal place
             }
