@@ -25,7 +25,7 @@ public class DateRoomScript : MonoBehaviour
     public int quality, moneyReward, rumorReward;
     private bool splashing = false;
 
-    public bool activeDate = false;
+    public bool activeDate = false, occupied = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,7 +33,7 @@ public class DateRoomScript : MonoBehaviour
         image = transform.Find("Image").gameObject;
         lockButton = canvas.GetComponent<RectTransform>().Find("LockButton").gameObject;
         lockButtonText = lockButton.GetComponent<RectTransform>().Find("Text").GetComponent<TMP_Text>();
-        lockButtonText.text = "$" +roomCost.ToString();
+        lockButtonText.text = "Unlock:\n$" +roomCost.ToString();
         startButton = canvas.GetComponent<RectTransform>().Find("StartDateButton").gameObject;
         finishButton = canvas.GetComponent<RectTransform>().Find("FinishDateButton").gameObject;
         moneyRewardText = finishButton.GetComponent<RectTransform>().Find("MoneyReward").GetComponent<TMP_Text>();
@@ -47,14 +47,18 @@ public class DateRoomScript : MonoBehaviour
             image.SetActive(true);
             lockButton.SetActive(false);
             qualityText.gameObject.SetActive(false);
+            splashText.gameObject.SetActive(false);
             finishButton.SetActive(false);
-            
-            startButton.SetActive(true);
+            startButton.SetActive(false);
         }
         else
         {
             image.SetActive(false);
             lockButton.SetActive(true);
+            qualityText.gameObject.SetActive(false);
+            splashText.gameObject.SetActive(false);
+            finishButton.SetActive(false);
+            startButton.SetActive(false);
         }
     }
 
@@ -98,34 +102,34 @@ public class DateRoomScript : MonoBehaviour
             }
             unlockFinishButton();
         }
-        else if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<Monster>() != null))
+        else if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<MonsterManager>() != null))
         {
-            partner2.GetComponent<Monster>().preDateGimmick(this, partner1);
-            partner2.GetComponent<Monster>().activeDate = true;
+            partner2.GetComponent<MonsterManager>().preDateGimmick(partner1);
+            partner2.GetComponent<MonsterManager>().activeDate = true;
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
-                int monsterRollResult = monsterRoll(partner2);
-                quality += monsterRollResult;
+                int MonsterManagerRollResult = MonsterManagerRoll(partner2);
+                quality += MonsterManagerRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
                 yield return new WaitForSeconds(2.5f);
                 qualityText.text = quality.ToString() + "%";
             }
-            partner2.GetComponent<Monster>().postDateGimmick(this, partner1);
+            partner2.GetComponent<MonsterManager>().postDateGimmick(partner1);
             unlockFinishButton();
         }
-        else if((partner1.GetComponent<Monster>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
+        else if((partner1.GetComponent<MonsterManager>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
-            partner1.GetComponent<Monster>().preDateGimmick(this, partner2);
-            partner1.GetComponent<Monster>().activeDate = true;
+            partner1.GetComponent<MonsterManager>().preDateGimmick(partner2);
+            partner1.GetComponent<MonsterManager>().activeDate = true;
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
-                int monsterRollResult = monsterRoll(partner1);
-                quality += monsterRollResult;
+                int MonsterManagerRollResult = MonsterManagerRoll(partner1);
+                quality += MonsterManagerRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
                 yield return new WaitForSeconds(2.5f);
                 qualityText.text = quality.ToString() + "%";
             }
-            partner2.GetComponent<Monster>().postDateGimmick(this, partner2);
+            partner2.GetComponent<MonsterManager>().postDateGimmick(partner2);
             unlockFinishButton();
         }
         activeDate = false;
@@ -183,20 +187,20 @@ public class DateRoomScript : MonoBehaviour
     }
 
     /**
-        * Rolls for the quality of a date between an employee and a monster.
+        * Rolls for the quality of a date between an employee and a MonsterManager.
         * @return The quality of the date, from -10 to 20.
     */
-    private int monsterRoll(GameObject monster)
+    private int MonsterManagerRoll(GameObject MonsterManager)
     {
         int roll = Random.Range(0, 100);
         int[] employeeStats = partner1.GetComponent<EmployeeManager>().getStats();
-        int[] monsterPrefs = partner2.GetComponent<Monster>().getPreferences();
+        int[] MonsterManagerPrefs = partner2.GetComponent<MonsterManager>().getPreferences();
 
-        roll += monster.GetComponent<Monster>().midRollGimmick();
+        roll += MonsterManager.GetComponent<MonsterManager>().midRollGimmick();
 
         for (int i = 0; i < employeeStats.Length; i++)
         {
-            int diff = Mathf.Abs(employeeStats[i] - monsterPrefs[i]);
+            int diff = Mathf.Abs(employeeStats[i] - MonsterManagerPrefs[i]);
             if (diff < 1) roll += 20;
             else if (diff < 2) roll += 10;
             else if (diff < 3) roll += 5;
@@ -260,10 +264,15 @@ public class DateRoomScript : MonoBehaviour
     {
         if (partner1 == null)
         {
-            if((partner2.GetComponent<EmployeeManager>() != null || partner2 == null) || partner.GetComponent<EmployeeManager>() != null)
+            if(partner2.GetComponent<EmployeeManager>() != null || partner2 == null || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner1 = partner;
+                occupied = true;
                 if(partner2 != null) startButton.SetActive(true);
+                if(partner.GetComponent<MonsterManager>() != null)
+                {
+                    partner.GetComponent<MonsterManager>().roomScript = this;
+                }
                 StopCoroutine(autoEmptyRoom());
                 StartCoroutine(autoEmptyRoom());
             }
@@ -273,7 +282,12 @@ public class DateRoomScript : MonoBehaviour
             if(partner1.GetComponent<EmployeeManager>() != null || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner2 = partner;
+                occupied = true;
                 startButton.SetActive(true);
+                if(partner.GetComponent<MonsterManager>() != null)
+                {
+                    partner.GetComponent<MonsterManager>().roomScript = this;
+                }
                 StopCoroutine(autoEmptyRoom());
                 StartCoroutine(autoEmptyRoom());
             }
@@ -309,9 +323,9 @@ public class DateRoomScript : MonoBehaviour
                 if(partner1.GetComponent<EmployeeManager>() != null)
                 {
                     partner1.GetComponent<EmployeeManager>().returnToSlot();
-                } else
+                } else if(partner1.GetComponent<MonsterManager>() != null)
                 {
-                    partner1.GetComponent<Monster>().returnToSlot();
+                    partner1.GetComponent<MonsterManager>().returnToSlot();
                 }
                 partner1 = null;
                 //return partner to their normal place
@@ -321,14 +335,15 @@ public class DateRoomScript : MonoBehaviour
                 if(partner2.GetComponent<EmployeeManager>() != null)
                 {
                     partner2.GetComponent<EmployeeManager>().returnToSlot();
-                } else
+                } else if(partner2.GetComponent<MonsterManager>() != null)
                 {
-                    partner2.GetComponent<Monster>().returnToSlot();
+                    partner2.GetComponent<MonsterManager>().returnToSlot();
                 }
                 partner2 = null;
                 //return partner to their normal place
             }
         }
+        if(partner1 == null && partner2 == null) occupied = false;
     }
 
     private void unlockFinishButton()
@@ -360,6 +375,7 @@ public class DateRoomScript : MonoBehaviour
         moneyRewardText.text = "Money Earned: $" + moneyReward.ToString();
         rumorRewardText.text = "Rumors Silenced: " + rumorReward.ToString();
         finishButton.SetActive(true);
+        StartCoroutine(stallPrevention());
     }
 
     public void passDate()
@@ -373,16 +389,17 @@ public class DateRoomScript : MonoBehaviour
         moneyRewardText.text = "Money Earned: $" + moneyReward.ToString();
         rumorRewardText.text = "Rumors Silenced: " + rumorReward.ToString();
         finishButton.SetActive(true);
+        StartCoroutine(stallPrevention());
     }
 
     public void endDate()
     {
         /*if(partner1.GetComponent<EmployeeManager>() == null)
         {
-            // call monster for gimmicks & give monster bonuses
+            // call MonsterManager for gimmicks & give MonsterManager bonuses
         } else if(partner2.GetComponent<EmployeeManager>() == null)
         {
-            // call monster for gimmicks & give monster bonuses
+            // call MonsterManager for gimmicks & give MonsterManager bonuses
         } */
         gameStateScript.money += moneyReward;
         gameStateScript.rumorProgress -= rumorReward;
@@ -413,6 +430,7 @@ public class DateRoomScript : MonoBehaviour
                     moneyReward = 500;
                     break;
                 default:
+                    rumorReward = 1;
                     moneyReward = 1000;
                     break;
             }
@@ -434,7 +452,7 @@ public class DateRoomScript : MonoBehaviour
                     }
                     break;
                 case int n when (n < 40):
-                    moneyReward = 100;
+                    moneyReward = 0;
                     rumorReward = 0;
                     break;
                 case int n when (n < 60):

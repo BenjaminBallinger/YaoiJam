@@ -346,10 +346,15 @@ MonoBehaviour:
   intelligence: 1
   moxie: 1
   perception: 1
+  empNumber: 0
   employeeText: {fileID: 0}
   employeeName: {fileID: 0}
+  walking: {fileID: 0}
   characterImage: {fileID: 0}
+  characterKiss: {fileID: 0}
+  button: {fileID: 0}
   gameStateScript: {fileID: 0}
+  dateroomScript: {fileID: 0}
   firstNames: []
   lastNames:
   - Jammin
@@ -364,6 +369,8 @@ MonoBehaviour:
   - Ilikemenderman
   - Keeper
   charcterImages: []
+  charcterKisses: []
+  charcterWalks: []
 --- !u!50 &41537014
 Rigidbody2D:
   serializedVersion: 5
@@ -1505,7 +1512,11 @@ MonoBehaviour:
   partner1: {fileID: 0}
   partner2: {fileID: 0}
   roomCost: 0
+  quality: 0
+  moneyReward: 0
+  rumorReward: 0
   activeDate: 0
+  occupied: 0
 --- !u!61 &256649612
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2076,6 +2087,7 @@ MonoBehaviour:
   characterInfo: {fileID: 174030553}
   characterInfoUI: {fileID: 1508028035}
   characterImage: {fileID: 0}
+  empName: {fileID: 0}
   stats: {fileID: 1867491680}
   mousePos: {x: 0, y: 0}
   pos: {x: 0, y: 0}
@@ -2087,6 +2099,7 @@ MonoBehaviour:
     m_Bits: 128
   detectedDollider: {fileID: 0}
   currentCollider: {fileID: 0}
+  gameStateScript: {fileID: 0}
 --- !u!4 &407380887
 Transform:
   m_ObjectHideFlags: 0
@@ -2296,7 +2309,11 @@ MonoBehaviour:
   partner1: {fileID: 0}
   partner2: {fileID: 0}
   roomCost: 10
+  quality: 0
+  moneyReward: 0
+  rumorReward: 0
   activeDate: 0
+  occupied: 0
 --- !u!61 &459005869
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3506,7 +3523,11 @@ MonoBehaviour:
   partner1: {fileID: 0}
   partner2: {fileID: 0}
   roomCost: 25
+  quality: 0
+  moneyReward: 0
+  rumorReward: 0
   activeDate: 0
+  occupied: 0
 --- !u!61 &718148391
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4070,7 +4091,11 @@ MonoBehaviour:
   partner1: {fileID: 1751579762}
   partner2: {fileID: 1926145760}
   roomCost: 0
+  quality: 0
+  moneyReward: 0
+  rumorReward: 0
   activeDate: 0
+  occupied: 0
 --- !u!61 &801887601
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4169,10 +4194,15 @@ MonoBehaviour:
   intelligence: 1
   moxie: 1
   perception: 1
+  empNumber: 0
   employeeText: {fileID: 0}
   employeeName: {fileID: 0}
+  walking: {fileID: 0}
   characterImage: {fileID: 0}
+  characterKiss: {fileID: 0}
+  button: {fileID: 0}
   gameStateScript: {fileID: 0}
+  dateroomScript: {fileID: 0}
   firstNames: []
   lastNames:
   - Jammin
@@ -4187,6 +4217,8 @@ MonoBehaviour:
   - Ilikemenderman
   - Keeper
   charcterImages: []
+  charcterKisses: []
+  charcterWalks: []
 --- !u!50 &809741979
 Rigidbody2D:
   serializedVersion: 5
@@ -6522,6 +6554,8 @@ MonoBehaviour:
   money: 1
   infoCanvas: {fileID: 596786318}
   rumorBar: {fileID: 735390889}
+  monsters: []
+  dateRooms: []
   moneyText: {fileID: 683984864}
   rumorProgress: 0
   rumorSpeed: 0.5
@@ -7547,7 +7581,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1253677335
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7936,7 +7970,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: $0
+  m_text: 'Unlock:
+
+    $0'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -7945,8 +7981,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7963,8 +7999,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 1
-  m_fontSizeBase: 1
+  m_fontSize: 0.75
+  m_fontSizeBase: 0.75
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -8997,10 +9033,15 @@ MonoBehaviour:
   intelligence: 1
   moxie: 1
   perception: 1
+  empNumber: 0
   employeeText: {fileID: 1582878130}
   employeeName: {fileID: 0}
+  walking: {fileID: 0}
   characterImage: {fileID: 0}
+  characterKiss: {fileID: 0}
+  button: {fileID: 0}
   gameStateScript: {fileID: 0}
+  dateroomScript: {fileID: 0}
   firstNames: []
   lastNames:
   - Jammin
@@ -9015,6 +9056,8 @@ MonoBehaviour:
   - Ilikemenderman
   - Keeper
   charcterImages: []
+  charcterKisses: []
+  charcterWalks: []
 --- !u!50 &1751579765
 Rigidbody2D:
   serializedVersion: 5
@@ -10504,10 +10547,15 @@ MonoBehaviour:
   intelligence: 1
   moxie: 1
   perception: 1
+  empNumber: 0
   employeeText: {fileID: 0}
   employeeName: {fileID: 0}
+  walking: {fileID: 0}
   characterImage: {fileID: 0}
+  characterKiss: {fileID: 0}
+  button: {fileID: 0}
   gameStateScript: {fileID: 0}
+  dateroomScript: {fileID: 0}
   firstNames: []
   lastNames:
   - Jammin
@@ -10522,6 +10570,8 @@ MonoBehaviour:
   - Ilikemenderman
   - Keeper
   charcterImages: []
+  charcterKisses: []
+  charcterWalks: []
 --- !u!50 &1926145763
 Rigidbody2D:
   serializedVersion: 5

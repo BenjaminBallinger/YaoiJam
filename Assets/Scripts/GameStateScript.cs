@@ -8,7 +8,7 @@ public class GameStateScript : MonoBehaviour
     public int money;
     public GameObject infoCanvas;
     public GameObject rumorBar;
-    public Monster[] monsters;
+    public MonsterManager[] monsters;
     public DateRoomScript[] dateRooms;
     public TMP_Text moneyText;
 

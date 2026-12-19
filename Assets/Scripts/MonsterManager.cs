@@ -1,35 +1,75 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
+using TMPro;
 
-public class Monster : MonoBehaviour
+public class MonsterManager : MonoBehaviour
 {
 
-    public int id, strP, intP, moxP, perP;
+    public int id, unlockCost, strP, intP, moxP, perP;
     private Vector2 originalPos;
+
+    private GameObject lockButton, sprite;
     public bool datedRecently = false, activeDate = false;
 
     private const int ELDRITCH_COOLDOWN = 30;
     private const int KIY_GRACE_PERIOD = 60;
     private bool eldritchBonusUsed = false;
+    public bool unlocked;
 
     public int randomBehaviorMin, randomBehaviorMax;
+
+    public DateRoomScript roomScript;
 
     public GameObject gameStateObject;
     private GameStateScript gameStateScript;
 
     private List<GameObject> pastDates;
+    public Canvas canvas;
+    public TMP_Text lockText, nameText, statsText;
+    public string displayName, trueName;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         originalPos = transform.position;
         gameStateScript = gameStateObject.GetComponent<GameStateScript>();
+        sprite = gameObject.transform.Find("MonsterSprite").gameObject;
+        lockButton = canvas.GetComponent<RectTransform>().Find("LockButton").gameObject;
+
+        if(unlocked)
+        {
+            sprite.SetActive(true);
+            lockButton.SetActive(false);
+            nameText.gameObject.SetActive(true);
+            statsText.gameObject.SetActive(true);
+        } else
+        {
+            sprite.SetActive(false);
+            nameText.gameObject.SetActive(false);
+            statsText.gameObject.SetActive(false);
+            lockText.text = "Unlock:\n$" +unlockCost.ToString();
+            lockButton.SetActive(true);
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
+        
+    }
+
+    public void UnlockMonster()
+    {
+        if(gameStateScript.money >= unlockCost)
+        {
+            unlocked = true;
+            sprite.SetActive(true);
+            lockButton.SetActive(false);
+            nameText.text = displayName;
+            statsText.text = "S I M P\r\n" + "? ? ? ?";
+        }
         
     }
 
@@ -41,6 +81,7 @@ public class Monster : MonoBehaviour
     public void returnToSlot()
     {
         transform.position = originalPos;
+        roomScript = null;
         activeDate = false;
     }
 
@@ -63,9 +104,12 @@ public class Monster : MonoBehaviour
     }
     IEnumerator SnakeWait()
     {
-        //yield return new WaitForSeconds(SNAKE_WAIT_TIME);
-        //Does this ever get defined?
-        yield return new WaitForSeconds(20);
+        yield return new WaitForSeconds(Random.Range(7.5f,10.0f));
+        if(!activeDate && roomScript != null)
+        {
+            roomScript.failDate();
+        }
+        StartCoroutine(randomTimeGimmick());
     }
 
     IEnumerator randomTimeGimmick()
@@ -75,26 +119,34 @@ public class Monster : MonoBehaviour
         switch(id)
         {
             case 1:
-                if(!activeDate)
-                {
-                    for(int i = Random.Range(0,gameStateScript.dateRooms.Length); i == -1; i += 0)
-                    {
-                        if(gameStateScript.dateRooms[i].partner1 == null && gameStateScript.dateRooms[i].partner1 == null)
-                        {
-                            gameStateScript.dateRooms[i].addDatePartner(gameObject);
-                            // move snake to room;
-                            StartCoroutine(SnakeWait());
-                            break;
-                        }
-                    }
-                }
+                //needs profile to change
                 break;
             case 2:
+                if(!activeDate)
+                {
+                    List<DateRoomScript> openRooms = new List<DateRoomScript>();
+                    for(int i = 0; i < gameStateScript.dateRooms.Length; i ++)
+                    {
+                        if(!gameStateScript.dateRooms[i].occupied)
+                        {
+                            openRooms.Add(gameStateScript.dateRooms[i]);
+                        }
+                    }
+                    if(openRooms.Count > 0)
+                    {
+                        int i = Random.Range(0, openRooms.Count);
+                        openRooms[i].addDatePartner(this.gameObject);
+                        StartCoroutine(SnakeWait());
+                    } else
+                    {
+                        StartCoroutine(randomTimeGimmick());
+                    }
+                }
                 break;
         }
     }
 
-    public void preDateGimmick(DateRoomScript roomScript,GameObject partner)
+    public void preDateGimmick(GameObject partner)
     {
         switch(id)
         {
@@ -111,24 +163,24 @@ public class Monster : MonoBehaviour
     {
         if(id != 5)
         {
-            if(gameStateScript.monsters[5].gameObject.activeSelf && gameStateScript.monsters[5].datedRecently) return -25;
+            if(gameStateScript.monsters[5].unlocked && gameStateScript.monsters[5].datedRecently) return -25;
         }
         return 0;
     }
 
-    public void postRollGimmick(DateRoomScript roomScript,GameObject partner)
+    public void postRollGimmick(GameObject partner)
     {
         if(id == 4)
         {
             if(roomScript.quality >= 95)
             {
-                //kill partner
+                partner.GetComponent<EmployeeManager>().KillEmployee();
                 roomScript.passDate();
             }
         }
     }
 
-    public void postDateGimmick(DateRoomScript roomScript, GameObject partner)
+    public void postDateGimmick(GameObject partner)
     {
         switch(id)
         {
