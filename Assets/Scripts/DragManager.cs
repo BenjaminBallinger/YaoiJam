@@ -91,10 +91,11 @@ public class DragManager : MonoBehaviour
 
     public void IncreaseStrength()
     {
-        if (gameStateScript.money >= (10* currentCollider.gameObject.GetComponent<EmployeeManager>().strength * 1.5f))
+        if (gameStateScript.money >= (10* currentCollider.gameObject.GetComponent<EmployeeManager>().strength * 2) && currentCollider.gameObject.GetComponent<EmployeeManager>().strength < 10)
         {
             if (currentCollider != null)
             {
+                gameStateScript.money -= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().strength * 2);
                 currentCollider.gameObject.GetComponent<EmployeeManager>().strength++;
                 RefreshText();
             }
@@ -103,10 +104,11 @@ public class DragManager : MonoBehaviour
     }
     public void IncreaseInt()
     {
-        if (gameStateScript.money >= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence * 1.5f))
+        if (gameStateScript.money >= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence * 2) && currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence < 10)
         {
             if (currentCollider != null)
             {
+                gameStateScript.money -= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence * 2);
                 currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence++;
                 RefreshText();
             }
@@ -115,10 +117,12 @@ public class DragManager : MonoBehaviour
     }
     public void IncreaseMoxie()
     {
-        if (gameStateScript.money >= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().moxie * 1.5f))
+        if (gameStateScript.money >= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().moxie * 2) && currentCollider.gameObject.GetComponent<EmployeeManager>().moxie < 10)
         {
             if (currentCollider != null)
             {
+                
+                gameStateScript.money -= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().moxie * 2);
                 currentCollider.gameObject.GetComponent<EmployeeManager>().moxie++;
                 RefreshText();
             }
@@ -127,10 +131,11 @@ public class DragManager : MonoBehaviour
     }
     public void IncreasePerseption()
     {
-        if (gameStateScript.money >= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().perception * 1.5f))
+        if (gameStateScript.money >= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().perception * 2) && currentCollider.gameObject.GetComponent<EmployeeManager>().perception < 10)
         {
             if (currentCollider != null)
             {
+                gameStateScript.money -= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().perception * 2);
                 currentCollider.gameObject.GetComponent<EmployeeManager>().perception++;
                 RefreshText();
             }

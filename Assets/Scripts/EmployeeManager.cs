@@ -37,7 +37,11 @@ public class EmployeeManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            //Kills all employees
+            KillEmployee();
+        }
     }
 
     public void refreshText()
@@ -67,6 +71,7 @@ public class EmployeeManager : MonoBehaviour
     {
         if (PlayerPrefs.HasKey(empNumber + "FirstName"))
         {
+            button.SetActive(false);
             int firstNameIndex = PlayerPrefs.GetInt(empNumber + "FirstName");
             int lastNameIndex = PlayerPrefs.GetInt(empNumber + "LastName");
             int imageIndex = PlayerPrefs.GetInt(empNumber + "Image");
@@ -78,6 +83,7 @@ public class EmployeeManager : MonoBehaviour
             characterImage = charcterImages[imageIndex];
             walking = charcterWalks[imageIndex];
             characterKiss = charcterKisses[imageIndex];
+            refreshText();
         }
         else
         {
@@ -92,8 +98,23 @@ public class EmployeeManager : MonoBehaviour
             PlayerPrefs.SetInt(empNumber + "LastName", randomNum2);
             PlayerPrefs.SetInt(empNumber + "Image", randomNum3);
             PlayerPrefs.Save();
+            
         }
         this.gameObject.GetComponent<Animator>().runtimeAnimatorController = walking;
         this.gameObject.GetComponent<SpriteRenderer>().sprite = characterImage;
+    }
+    public void KillEmployee()
+    {
+        button.SetActive(true);
+        PlayerPrefs.DeleteKey(empNumber + "FirstName");
+        PlayerPrefs.DeleteKey(empNumber + "Strength");
+        PlayerPrefs.DeleteKey(empNumber + "Intelligence");
+        PlayerPrefs.DeleteKey(empNumber + "Moxie");
+        PlayerPrefs.DeleteKey(empNumber + "Perception");
+        strength = 1;
+        intelligence = 1;
+        moxie = 1;
+        perception = 1;
+        refreshText();
     }
 }

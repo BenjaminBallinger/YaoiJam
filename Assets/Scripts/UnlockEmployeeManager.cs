@@ -22,7 +22,7 @@ public class UnlockEmployeeManager : MonoBehaviour
         {
             gameStateScript.money -= unlockCost;
             employeeManager.StartUp();
-            Destroy(this.gameObject);
+            this.gameObject.SetActive(false);
         }
     }
 }

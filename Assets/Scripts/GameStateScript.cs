@@ -18,8 +18,8 @@ public class GameStateScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        money = 1;
-        rumorProgress = 0;
+        money = PlayerPrefs.GetInt("Money");
+        rumorProgress = PlayerPrefs.GetFloat("Rumor");
     }
 
     // Update is called once per frame
@@ -30,5 +30,7 @@ public class GameStateScript : MonoBehaviour
         money = Mathf.Clamp(money, 0, int.MaxValue);
         moneyText.text = "Money: $" + money.ToString();
         rumorBar.GetComponent<Slider>().value = rumorProgress;
+        PlayerPrefs.SetInt("Money", money);
+        PlayerPrefs.SetFloat("Rumor", rumorProgress);
     }
 }
