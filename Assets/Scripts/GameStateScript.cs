@@ -38,4 +38,9 @@ public class GameStateScript : MonoBehaviour
         PlayerPrefs.SetInt("Money", money);
         PlayerPrefs.SetFloat("Rumor", rumorProgress);
     }
+
+    public void rumorFull()
+    {
+        Debug.Log("Ruh roh");
+    }
 }
