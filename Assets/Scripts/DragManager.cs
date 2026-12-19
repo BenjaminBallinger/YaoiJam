@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static Unity.Collections.AllocatorManager;
 using static UnityEditor.PlayerSettings;
@@ -28,9 +29,15 @@ public class DragManager : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             click.Play();
+            if (EventSystem.current.IsPointerOverGameObject())
+            {
+                return;
+            }
+            
             mousePos = Input.mousePosition;
             pos = Camera.main.ScreenToWorldPoint(mousePos);
             detectedDollider = Physics2D.OverlapPoint(pos, selectableLayer);
+
             if (detectedDollider != null)
             {
                 detectedDollider.GetComponent<Animator>().SetBool("Walking", true);
