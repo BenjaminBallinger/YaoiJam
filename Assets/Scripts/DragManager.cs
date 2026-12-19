@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static Unity.Collections.AllocatorManager;
 using static UnityEditor.PlayerSettings;
 
 public class DragManager : MonoBehaviour
@@ -13,6 +14,7 @@ public class DragManager : MonoBehaviour
     public LayerMask selectableLayer, dropableLayer;
     public Collider2D detectedDollider, currentCollider;
     public GameStateScript gameStateScript;
+    public AudioSource click;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,6 +27,7 @@ public class DragManager : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
+            click.Play();
             mousePos = Input.mousePosition;
             pos = Camera.main.ScreenToWorldPoint(mousePos);
             detectedDollider = Physics2D.OverlapPoint(pos, selectableLayer);

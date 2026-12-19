@@ -46,7 +46,7 @@ public class EmployeeManager : MonoBehaviour
 
     public void refreshText()
     {
-        employeeText.text = "S I M P\r\n" + strength + " " + intelligence + " " + moxie + " " + perception;
+        employeeText.text = "S: " + strength + "\r\nI: " + intelligence + "\r\nM: " + moxie + "\r\nP: " + perception;
         PlayerPrefs.SetInt(empNumber + "Strength", strength);
         PlayerPrefs.SetInt(empNumber + "Intelligence", intelligence);
         PlayerPrefs.SetInt(empNumber + "Moxie", moxie);
