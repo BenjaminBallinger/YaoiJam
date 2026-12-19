@@ -65,17 +65,34 @@ public class EmployeeManager : MonoBehaviour
     }
     public void StartUp()
     {
-        if (employeeName)
+        if (PlayerPrefs.HasKey(empNumber + "FirstName"))
         {
-
+            int firstNameIndex = PlayerPrefs.GetInt(empNumber + "FirstName");
+            int lastNameIndex = PlayerPrefs.GetInt(empNumber + "LastName");
+            int imageIndex = PlayerPrefs.GetInt(empNumber + "Image");
+            strength = PlayerPrefs.GetInt(empNumber + "Strength");
+            intelligence = PlayerPrefs.GetInt(empNumber + "Intelligence");
+            moxie = PlayerPrefs.GetInt(empNumber + "Moxie");
+            perception = PlayerPrefs.GetInt(empNumber + "Perception");
+            employeeName.text = firstNames[firstNameIndex] + lastNames[lastNameIndex];
+            characterImage = charcterImages[imageIndex];
+            walking = charcterWalks[imageIndex];
+            characterKiss = charcterKisses[imageIndex];
         }
-        int randomNum1 = Random.Range(0, firstNames.Count);
-        int randomNum2 = Random.Range(0, lastNames.Count);
-        int randomNum3 = Random.Range(0, charcterImages.Count);
-        employeeName.text = firstNames[randomNum1] + lastNames[randomNum2];
-        characterImage = charcterImages[randomNum3];
-        walking = charcterWalks[randomNum3];
-        characterKiss = charcterKisses[randomNum3];
+        else
+        {
+            int randomNum1 = Random.Range(0, firstNames.Count);
+            int randomNum2 = Random.Range(0, lastNames.Count);
+            int randomNum3 = Random.Range(0, charcterImages.Count);
+            employeeName.text = firstNames[randomNum1] + lastNames[randomNum2];
+            characterImage = charcterImages[randomNum3];
+            walking = charcterWalks[randomNum3];
+            characterKiss = charcterKisses[randomNum3];
+            PlayerPrefs.SetInt(empNumber + "FirstName", randomNum1);
+            PlayerPrefs.SetInt(empNumber + "LastName", randomNum2);
+            PlayerPrefs.SetInt(empNumber + "Image", randomNum3);
+            PlayerPrefs.Save();
+        }
         this.gameObject.GetComponent<Animator>().runtimeAnimatorController = walking;
         this.gameObject.GetComponent<SpriteRenderer>().sprite = characterImage;
     }
