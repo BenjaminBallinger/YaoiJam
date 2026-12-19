@@ -10,7 +10,8 @@ public class EmployeeManager : MonoBehaviour
     public Vector2 originalPos;
     public int strength, intelligence, moxie, perception;
     public TMP_Text employeeText, employeeName;
-    public Sprite characterImage;
+    public RuntimeAnimatorController walking;
+    public Sprite characterImage, characterKiss;
     public GameStateScript gameStateScript;
     public List<string> firstNames = new List<string>()
     {
@@ -21,6 +22,8 @@ public class EmployeeManager : MonoBehaviour
         "Jammin", "Mars", "Gurt", "Ballinger", "Burgess", "Barko", "Thornwood", "Doe", "Bobaguard", "Ilikemenderman", "Keeper", "Fellow"
     };
     public List<Sprite> charcterImages = new List<Sprite>();
+    public List<Sprite> charcterKisses = new List<Sprite>();
+    public List<RuntimeAnimatorController> charcterWalks = new List<RuntimeAnimatorController>();
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -61,6 +64,9 @@ public class EmployeeManager : MonoBehaviour
         int randomNum3 = Random.Range(0, charcterImages.Count);
         employeeName.text = firstNames[randomNum1] + lastNames[randomNum2];
         characterImage = charcterImages[randomNum3];
+        walking = charcterWalks[randomNum3];
+        characterKiss = charcterKisses[randomNum3];
+        this.gameObject.GetComponent<Animator>().runtimeAnimatorController = walking;
         this.gameObject.GetComponent<SpriteRenderer>().sprite = characterImage;
     }
 }

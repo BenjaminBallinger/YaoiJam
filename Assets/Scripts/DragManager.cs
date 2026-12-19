@@ -12,6 +12,7 @@ public class DragManager : MonoBehaviour
     public Vector2 mousePos, pos;
     public LayerMask selectableLayer, dropableLayer;
     public Collider2D detectedDollider, currentCollider;
+    public GameStateScript gameStateScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -27,6 +28,10 @@ public class DragManager : MonoBehaviour
             mousePos = Input.mousePosition;
             pos = Camera.main.ScreenToWorldPoint(mousePos);
             detectedDollider = Physics2D.OverlapPoint(pos, selectableLayer);
+            if (detectedDollider != null)
+            {
+                detectedDollider.GetComponent<Animator>().SetBool("Walking", true);
+            }
         }
         if (detectedDollider != null)
         {
@@ -53,20 +58,23 @@ public class DragManager : MonoBehaviour
                 if (detectedDollider != null)
                 {
                     currentCollider.gameObject.transform.position = detectedDollider.gameObject.transform.position;
+                    currentCollider.GetComponent<Animator>().SetBool("Talking", true);
                 }
                 else
                 {
                     currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
+                    currentCollider.GetComponent<Animator>().SetBool("Talking", false);
                 }
-                
+                currentCollider.GetComponent<Animator>().SetBool("Walking", false);
                 detectedDollider = null;
                 
             }
             else
             {
                 print(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.x + " " + currentCollider.gameObject.transform.position.x);
-                
                 currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
+                currentCollider.GetComponent<Animator>().SetBool("Talking", false);
+                currentCollider.GetComponent<Animator>().SetBool("Walking", false);
                 detectedDollider = null;
                 
             }
@@ -83,39 +91,51 @@ public class DragManager : MonoBehaviour
 
     public void IncreaseStrength()
     {
-        //Put an if statment hereto check if you can money => 10 * the statnumber * 1.5f
-        if (currentCollider != null)
+        if (gameStateScript.money >= (10* currentCollider.gameObject.GetComponent<EmployeeManager>().strength * 1.5f))
         {
-            currentCollider.gameObject.GetComponent<EmployeeManager>().strength++;
-            RefreshText();
+            if (currentCollider != null)
+            {
+                currentCollider.gameObject.GetComponent<EmployeeManager>().strength++;
+                RefreshText();
+            }
         }
+
     }
     public void IncreaseInt()
     {
-        //Put an if statment hereto check if you can money => 10 * the statnumber * 1.5f
-        if (currentCollider != null)
+        if (gameStateScript.money >= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence * 1.5f))
         {
-            currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence++;
-            RefreshText();
+            if (currentCollider != null)
+            {
+                currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence++;
+                RefreshText();
+            }
         }
+        
     }
     public void IncreaseMoxie()
     {
-        //Put an if statment hereto check if you can money => 10 * the statnumber * 1.5f
-        if (currentCollider != null)
+        if (gameStateScript.money >= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().moxie * 1.5f))
         {
-            currentCollider.gameObject.GetComponent<EmployeeManager>().moxie++;
-            RefreshText();
+            if (currentCollider != null)
+            {
+                currentCollider.gameObject.GetComponent<EmployeeManager>().moxie++;
+                RefreshText();
+            }
         }
+        
     }
     public void IncreasePerseption()
     {
-        //Put an if statment hereto check if you can money => 10 * the statnumber * 1.5f
-        if (currentCollider != null)
+        if (gameStateScript.money >= (10 * currentCollider.gameObject.GetComponent<EmployeeManager>().perception * 1.5f))
         {
-            currentCollider.gameObject.GetComponent<EmployeeManager>().perception++;
-            RefreshText();
+            if (currentCollider != null)
+            {
+                currentCollider.gameObject.GetComponent<EmployeeManager>().perception++;
+                RefreshText();
+            }
         }
+        
     }
     public void RefreshText()
     {

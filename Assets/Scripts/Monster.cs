@@ -63,23 +63,25 @@ public class Monster : MonoBehaviour
     }
     IEnumerator SnakeWait()
     {
-        yield return new WaitForSeconds(SNAKE_WAIT_TIME);
+        //yield return new WaitForSeconds(SNAKE_WAIT_TIME);
+        //Does this ever get defined?
+        yield return new WaitForSeconds(20);
     }
 
     IEnumerator randomTimeGimmick()
     {
-        int roll = Random.range(randomBehaviorMin, randomBehaviorMax);
+        int roll = Random.Range(randomBehaviorMin, randomBehaviorMax);
         yield return new WaitForSeconds(roll);
         switch(id)
         {
             case 1:
                 if(!activeDate)
                 {
-                    for(int i = Random.range(0,gameStateScript.dateRooms.length); i == -1; i += 0)
+                    for(int i = Random.Range(0,gameStateScript.dateRooms.Length); i == -1; i += 0)
                     {
-                        if(gameStateScript.dateRooms[i].parnter1 == null && gameStateScript.dateRooms[i].parnter2 == null)
+                        if(gameStateScript.dateRooms[i].partner1 == null && gameStateScript.dateRooms[i].partner1 == null)
                         {
-                            gameStateScript.dateRooms[i].addPartner(gameObject);
+                            gameStateScript.dateRooms[i].addDatePartner(gameObject);
                             // move snake to room;
                             StartCoroutine(SnakeWait());
                             break;

@@ -302,6 +302,7 @@ GameObject:
   - component: {fileID: 24128104}
   - component: {fileID: 24128103}
   - component: {fileID: 24128102}
+  - component: {fileID: 24128106}
   m_Layer: 6
   m_Name: Employee1
   m_TagString: Untagged
@@ -343,7 +344,9 @@ MonoBehaviour:
   perception: 1
   employeeText: {fileID: 1564938433}
   employeeName: {fileID: 941210826}
+  walking: {fileID: 0}
   characterImage: {fileID: 0}
+  characterKiss: {fileID: 0}
   gameStateScript: {fileID: 1131862458}
   firstNames:
   - 'Ben '
@@ -379,6 +382,20 @@ MonoBehaviour:
   - {fileID: 7721808383559259386, guid: d67808b0d3665c848bd6849a620594de, type: 3}
   - {fileID: 6279008995960182752, guid: 08f691361a942c249aa09803587e8bc3, type: 3}
   - {fileID: 8555692479058898951, guid: 0aa2f44dbd6bce64a8994eaf9e109139, type: 3}
+  charcterKisses:
+  - {fileID: 2083949736852018222, guid: b4bc1ddd8a3655347a40e0b65372a0d7, type: 3}
+  - {fileID: 1716205279903497589, guid: 5be5be48ea2e86446b62de6a189e044d, type: 3}
+  - {fileID: 2483420560700552539, guid: 18b135a7d86bf8945ab8865718803910, type: 3}
+  - {fileID: 1065869876690036391, guid: 991a2ff93d6d0b94ca0387e99b1bc62a, type: 3}
+  - {fileID: -156874211501110734, guid: 785a7c174c7176c4b90a34e8980f4c74, type: 3}
+  - {fileID: -9051873330946231571, guid: 91b27df18d3df324fb0bd03626795216, type: 3}
+  charcterWalks:
+  - {fileID: 9100000, guid: e75250d68a5558943b10a53b20ece0e8, type: 2}
+  - {fileID: 9100000, guid: 10e32309f85bddd4d92b07c68a8d0b99, type: 2}
+  - {fileID: 9100000, guid: 8f9256295c5bc5443a7ba1fc93a4f817, type: 2}
+  - {fileID: 9100000, guid: 990eb348a261a8a45a0edde97e852492, type: 2}
+  - {fileID: 9100000, guid: c4567c3b26d7e2342938ea5a6351f981, type: 2}
+  - {fileID: 9100000, guid: 34288578707a50c4f96d35300bc590c5, type: 2}
 --- !u!50 &24128103
 Rigidbody2D:
   serializedVersion: 5
@@ -511,6 +528,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &24128106
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 24128100}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e75250d68a5558943b10a53b20ece0e8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &28535144
 GameObject:
   m_ObjectHideFlags: 0
@@ -555,6 +594,7 @@ MonoBehaviour:
     m_Bits: 128
   detectedDollider: {fileID: 0}
   currentCollider: {fileID: 0}
+  gameStateScript: {fileID: 1131862458}
 --- !u!4 &28535146
 Transform:
   m_ObjectHideFlags: 0
@@ -756,7 +796,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1070,9 +1110,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 666694462}
   - {fileID: 941210825}
   - {fileID: 1564938432}
+  - {fileID: 666694462}
   m_Father: {fileID: 14364703}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1896,9 +1936,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2019676254}
   - {fileID: 934017647}
   - {fileID: 1483830473}
+  - {fileID: 2019676254}
   m_Father: {fileID: 599055025}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2451,9 +2491,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1507882683}
   - {fileID: 682024149}
   - {fileID: 1827261511}
+  - {fileID: 1507882683}
   m_Father: {fileID: 838771318}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3550,6 +3590,7 @@ GameObject:
   - component: {fileID: 1072506955}
   - component: {fileID: 1072506954}
   - component: {fileID: 1072506953}
+  - component: {fileID: 1072506957}
   m_Layer: 6
   m_Name: Employee3
   m_TagString: Untagged
@@ -3591,7 +3632,9 @@ MonoBehaviour:
   perception: 1
   employeeText: {fileID: 1483830474}
   employeeName: {fileID: 934017648}
+  walking: {fileID: 0}
   characterImage: {fileID: 0}
+  characterKiss: {fileID: 0}
   gameStateScript: {fileID: 1131862458}
   firstNames:
   - 'Ben '
@@ -3627,6 +3670,20 @@ MonoBehaviour:
   - {fileID: 7721808383559259386, guid: d67808b0d3665c848bd6849a620594de, type: 3}
   - {fileID: 6279008995960182752, guid: 08f691361a942c249aa09803587e8bc3, type: 3}
   - {fileID: 8555692479058898951, guid: 0aa2f44dbd6bce64a8994eaf9e109139, type: 3}
+  charcterKisses:
+  - {fileID: 2083949736852018222, guid: b4bc1ddd8a3655347a40e0b65372a0d7, type: 3}
+  - {fileID: 1716205279903497589, guid: 5be5be48ea2e86446b62de6a189e044d, type: 3}
+  - {fileID: 2483420560700552539, guid: 18b135a7d86bf8945ab8865718803910, type: 3}
+  - {fileID: 1065869876690036391, guid: 991a2ff93d6d0b94ca0387e99b1bc62a, type: 3}
+  - {fileID: -156874211501110734, guid: 785a7c174c7176c4b90a34e8980f4c74, type: 3}
+  - {fileID: -9051873330946231571, guid: 91b27df18d3df324fb0bd03626795216, type: 3}
+  charcterWalks:
+  - {fileID: 9100000, guid: e75250d68a5558943b10a53b20ece0e8, type: 2}
+  - {fileID: 9100000, guid: 10e32309f85bddd4d92b07c68a8d0b99, type: 2}
+  - {fileID: 9100000, guid: 8f9256295c5bc5443a7ba1fc93a4f817, type: 2}
+  - {fileID: 9100000, guid: 990eb348a261a8a45a0edde97e852492, type: 2}
+  - {fileID: 9100000, guid: c4567c3b26d7e2342938ea5a6351f981, type: 2}
+  - {fileID: 9100000, guid: 34288578707a50c4f96d35300bc590c5, type: 2}
 --- !u!50 &1072506954
 Rigidbody2D:
   serializedVersion: 5
@@ -3759,6 +3816,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &1072506957
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072506951}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e75250d68a5558943b10a53b20ece0e8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1093859578
 GameObject:
   m_ObjectHideFlags: 0
@@ -3924,6 +4003,8 @@ MonoBehaviour:
   money: 1
   infoCanvas: {fileID: 983381483}
   rumorBar: {fileID: 110923594}
+  monsters: []
+  dateRooms: []
   moneyText: {fileID: 1728742255}
   rumorProgress: 0
   rumorSpeed: 0.5
@@ -4570,9 +4651,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1795491451}
   - {fileID: 1584103727}
   - {fileID: 1691811870}
+  - {fileID: 1795491451}
   m_Father: {fileID: 1639837975}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4656,6 +4737,7 @@ GameObject:
   - component: {fileID: 1451308228}
   - component: {fileID: 1451308227}
   - component: {fileID: 1451308226}
+  - component: {fileID: 1451308230}
   m_Layer: 6
   m_Name: Employee0
   m_TagString: Untagged
@@ -4697,7 +4779,9 @@ MonoBehaviour:
   perception: 1
   employeeText: {fileID: 1691811871}
   employeeName: {fileID: 1584103728}
+  walking: {fileID: 0}
   characterImage: {fileID: 0}
+  characterKiss: {fileID: 0}
   gameStateScript: {fileID: 1131862458}
   firstNames:
   - 'Ben '
@@ -4733,6 +4817,20 @@ MonoBehaviour:
   - {fileID: 7721808383559259386, guid: d67808b0d3665c848bd6849a620594de, type: 3}
   - {fileID: 6279008995960182752, guid: 08f691361a942c249aa09803587e8bc3, type: 3}
   - {fileID: 8555692479058898951, guid: 0aa2f44dbd6bce64a8994eaf9e109139, type: 3}
+  charcterKisses:
+  - {fileID: 2083949736852018222, guid: b4bc1ddd8a3655347a40e0b65372a0d7, type: 3}
+  - {fileID: 1716205279903497589, guid: 5be5be48ea2e86446b62de6a189e044d, type: 3}
+  - {fileID: 2483420560700552539, guid: 18b135a7d86bf8945ab8865718803910, type: 3}
+  - {fileID: 1065869876690036391, guid: 991a2ff93d6d0b94ca0387e99b1bc62a, type: 3}
+  - {fileID: -156874211501110734, guid: 785a7c174c7176c4b90a34e8980f4c74, type: 3}
+  - {fileID: -9051873330946231571, guid: 91b27df18d3df324fb0bd03626795216, type: 3}
+  charcterWalks:
+  - {fileID: 9100000, guid: e75250d68a5558943b10a53b20ece0e8, type: 2}
+  - {fileID: 9100000, guid: 10e32309f85bddd4d92b07c68a8d0b99, type: 2}
+  - {fileID: 9100000, guid: 8f9256295c5bc5443a7ba1fc93a4f817, type: 2}
+  - {fileID: 9100000, guid: 990eb348a261a8a45a0edde97e852492, type: 2}
+  - {fileID: 9100000, guid: c4567c3b26d7e2342938ea5a6351f981, type: 2}
+  - {fileID: 9100000, guid: 34288578707a50c4f96d35300bc590c5, type: 2}
 --- !u!50 &1451308227
 Rigidbody2D:
   serializedVersion: 5
@@ -4865,6 +4963,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &1451308230
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451308224}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e75250d68a5558943b10a53b20ece0e8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1483830472
 GameObject:
   m_ObjectHideFlags: 0
@@ -6485,6 +6605,7 @@ GameObject:
   - component: {fileID: 2137946348}
   - component: {fileID: 2137946347}
   - component: {fileID: 2137946346}
+  - component: {fileID: 2137946350}
   m_Layer: 6
   m_Name: Employee2
   m_TagString: Untagged
@@ -6526,7 +6647,9 @@ MonoBehaviour:
   perception: 1
   employeeText: {fileID: 1827261512}
   employeeName: {fileID: 682024150}
+  walking: {fileID: 0}
   characterImage: {fileID: 0}
+  characterKiss: {fileID: 0}
   gameStateScript: {fileID: 1131862458}
   firstNames:
   - 'Ben '
@@ -6562,6 +6685,20 @@ MonoBehaviour:
   - {fileID: 7721808383559259386, guid: d67808b0d3665c848bd6849a620594de, type: 3}
   - {fileID: 6279008995960182752, guid: 08f691361a942c249aa09803587e8bc3, type: 3}
   - {fileID: 8555692479058898951, guid: 0aa2f44dbd6bce64a8994eaf9e109139, type: 3}
+  charcterKisses:
+  - {fileID: 2083949736852018222, guid: b4bc1ddd8a3655347a40e0b65372a0d7, type: 3}
+  - {fileID: 1716205279903497589, guid: 5be5be48ea2e86446b62de6a189e044d, type: 3}
+  - {fileID: 2483420560700552539, guid: 18b135a7d86bf8945ab8865718803910, type: 3}
+  - {fileID: 1065869876690036391, guid: 991a2ff93d6d0b94ca0387e99b1bc62a, type: 3}
+  - {fileID: -156874211501110734, guid: 785a7c174c7176c4b90a34e8980f4c74, type: 3}
+  - {fileID: -9051873330946231571, guid: 91b27df18d3df324fb0bd03626795216, type: 3}
+  charcterWalks:
+  - {fileID: 9100000, guid: e75250d68a5558943b10a53b20ece0e8, type: 2}
+  - {fileID: 9100000, guid: 10e32309f85bddd4d92b07c68a8d0b99, type: 2}
+  - {fileID: 9100000, guid: 8f9256295c5bc5443a7ba1fc93a4f817, type: 2}
+  - {fileID: 9100000, guid: 990eb348a261a8a45a0edde97e852492, type: 2}
+  - {fileID: 9100000, guid: c4567c3b26d7e2342938ea5a6351f981, type: 2}
+  - {fileID: 9100000, guid: 34288578707a50c4f96d35300bc590c5, type: 2}
 --- !u!50 &2137946347
 Rigidbody2D:
   serializedVersion: 5
@@ -6694,6 +6831,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &2137946350
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137946344}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e75250d68a5558943b10a53b20ece0e8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
