@@ -18,7 +18,12 @@ public class GameStateScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
         money = PlayerPrefs.GetInt("Money");
+        if (money == 0)
+        {
+            money = 10;
+        }
         rumorProgress = PlayerPrefs.GetFloat("Rumor");
     }
 
