@@ -44,6 +44,8 @@ public class MonsterManager : MonoBehaviour
             lockButton.SetActive(false);
             nameText.gameObject.SetActive(true);
             statsText.gameObject.SetActive(true);
+            nameText.text = displayName;
+            statsText.text = "S I M P\r\n" + "? ? ? ?";
         } else
         {
             sprite.SetActive(false);
@@ -69,6 +71,8 @@ public class MonsterManager : MonoBehaviour
             lockButton.SetActive(false);
             nameText.text = displayName;
             statsText.text = "S I M P\r\n" + "? ? ? ?";
+            nameText.gameObject.SetActive(true);
+            statsText.gameObject.SetActive(true);
         }
         
     }
