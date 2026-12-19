@@ -22,7 +22,7 @@ public class DateRoomScript : MonoBehaviour
 
     public int roomCost;
 
-    private int quality, moneyReward, rumorReward;
+    public int quality, moneyReward, rumorReward;
     private bool splashing = false;
 
     public bool activeDate = false;
@@ -93,36 +93,51 @@ public class DateRoomScript : MonoBehaviour
                 int employeeRollResult = employeeRoll();
                 quality += employeeRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(2f);
                 qualityText.text = quality.ToString() + "%";
             }
             unlockFinishButton();
         }
         else if((partner1.GetComponent<EmployeeManager>() != null) && (partner2.GetComponent<Monster>() != null))
         {
+            partner2.GetComponent<Monster>().preDateGimmick(this, partner1);
+            partner2.GetComponent<Monster>().activeDate = true;
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
-                int monsterRollResult = monsterRoll();
+                int monsterRollResult = monsterRoll(partner2);
                 quality += monsterRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(2.5f);
                 qualityText.text = quality.ToString() + "%";
             }
+            partner2.GetComponent<Monster>().postDateGimmick(this, partner1);
             unlockFinishButton();
         }
         else if((partner1.GetComponent<Monster>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
+            partner1.GetComponent<Monster>().preDateGimmick(this, partner2);
+            partner1.GetComponent<Monster>().activeDate = true;
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
-                int monsterRollResult = monsterRoll();
+                int monsterRollResult = monsterRoll(partner1);
                 quality += monsterRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(2.5f);
                 qualityText.text = quality.ToString() + "%";
             }
+            partner2.GetComponent<Monster>().postDateGimmick(this, partner2);
             unlockFinishButton();
         }
         activeDate = false;
+    }
+
+    IEnumerator stallPrevention()
+    {
+        yield return new WaitForSeconds(7.5f);
+        if(finishButton.activeSelf)
+        {
+            endDate();
+        }
     }
 
     /**
@@ -171,11 +186,13 @@ public class DateRoomScript : MonoBehaviour
         * Rolls for the quality of a date between an employee and a monster.
         * @return The quality of the date, from -10 to 20.
     */
-    private int monsterRoll()
+    private int monsterRoll(GameObject monster)
     {
         int roll = Random.Range(0, 100);
         int[] employeeStats = partner1.GetComponent<EmployeeManager>().getStats();
         int[] monsterPrefs = partner2.GetComponent<Monster>().getPreferences();
+
+        roll += monster.GetComponent<Monster>().midRollGimmick();
 
         for (int i = 0; i < employeeStats.Length; i++)
         {
@@ -246,7 +263,9 @@ public class DateRoomScript : MonoBehaviour
             if((partner2.GetComponent<EmployeeManager>() != null || partner2 == null) || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner1 = partner;
-                startButton.SetActive(true);
+                if(partner2 != null) startButton.SetActive(true);
+                StopCoroutine(autoEmptyRoom());
+                StartCoroutine(autoEmptyRoom());
             }
         }
         else if (partner2 == null)
@@ -255,10 +274,21 @@ public class DateRoomScript : MonoBehaviour
             {
                 partner2 = partner;
                 startButton.SetActive(true);
+                StopCoroutine(autoEmptyRoom());
+                StartCoroutine(autoEmptyRoom());
             }
         } else
         {
             Debug.Log("Date Room is full");
+        }
+    }
+
+    IEnumerator autoEmptyRoom()
+    {
+        yield return new WaitForSeconds(5f);
+        if(activeDate == false) {
+            clearSlot(1);
+            clearSlot(2);
         }
     }
 
@@ -308,6 +338,41 @@ public class DateRoomScript : MonoBehaviour
         moneyRewardText.text = "Money Earned: $" + moneyReward.ToString();
         rumorRewardText.text = "Rumors Silenced: " + rumorReward.ToString();
         finishButton.SetActive(true);
+        StartCoroutine(stallPrevention());
+    }
+
+    public void failDate()
+    {
+        StopCoroutine(DateRolls());
+        quality = 0;
+        qualityText.text = quality.ToString() + "%";
+        if(!gameStateScript.monsters[0].datedRecently) {
+            moneyReward = -250;
+            rumorReward = -5;
+        } else
+        {
+            moneyReward = 0;
+            rumorReward = 0;
+            gameStateScript.monsters[0].datedRecently = false;
+            gameStateScript.monsters[0].cooldownBonus();
+        }
+        splashText.gameObject.SetActive(false);
+        moneyRewardText.text = "Money Earned: $" + moneyReward.ToString();
+        rumorRewardText.text = "Rumors Silenced: " + rumorReward.ToString();
+        finishButton.SetActive(true);
+    }
+
+    public void passDate()
+    {
+        StopCoroutine(DateRolls());
+        quality = 100;
+        qualityText.text = quality.ToString() + "%";
+        moneyReward = 1500;
+        rumorReward = 15;
+        splashText.gameObject.SetActive(false);
+        moneyRewardText.text = "Money Earned: $" + moneyReward.ToString();
+        rumorRewardText.text = "Rumors Silenced: " + rumorReward.ToString();
+        finishButton.SetActive(true);
     }
 
     public void endDate()
@@ -332,9 +397,9 @@ public class DateRoomScript : MonoBehaviour
     {
         if(partner1.GetComponent<EmployeeManager>() != null && partner2.GetComponent<EmployeeManager>() != null)
         {
+            rumorReward = 0;
             switch (quality)
             {
-                rumorReward = 0;
                 case int n when (n < 20):
                     moneyReward = 0;
                     break;
@@ -354,8 +419,37 @@ public class DateRoomScript : MonoBehaviour
         }
         else
         {
-            moneyReward = ((quality/10)%10) * 250;
-            rumorReward = quality / 5;
+            switch (quality)
+            {
+                case int n when (n < 20):
+                    if(!gameStateScript.monsters[0].datedRecently) {
+                        moneyReward = -100;
+                        rumorReward = -2;
+                    } else
+                    {
+                        gameStateScript.monsters[0].datedRecently = false;
+                        gameStateScript.monsters[0].cooldownBonus();
+                        moneyReward = 0;
+                        rumorReward = 0;
+                    }
+                    break;
+                case int n when (n < 40):
+                    moneyReward = 100;
+                    rumorReward = 0;
+                    break;
+                case int n when (n < 60):
+                    moneyReward = 250;
+                    rumorReward = 1;
+                    break;
+                case int n when (n < 80):
+                    moneyReward = 500;
+                    rumorReward = 5;
+                    break;
+                default:
+                    moneyReward = 1000;
+                    rumorReward = 10;
+                    break;
+            }
         }
     }
 }
