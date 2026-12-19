@@ -7224,7 +7224,7 @@ MonoBehaviour:
     m_Bits: 128
   detectedDollider: {fileID: 0}
   currentCollider: {fileID: 0}
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 270379410}
   click: {fileID: 806960730}
 --- !u!1 &839078594
 GameObject:
@@ -10766,7 +10766,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 0
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 270379410}
   employeeManager: {fileID: 1418982920}
 --- !u!114 &1270858281
 MonoBehaviour:
@@ -12400,7 +12400,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 0
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 270379410}
   employeeManager: {fileID: 1543918243}
 --- !u!114 &1452100019
 MonoBehaviour:
@@ -12688,7 +12688,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 0
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 270379410}
   employeeManager: {fileID: 797517516}
 --- !u!114 &1470065996
 MonoBehaviour:
@@ -14421,7 +14421,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 0
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 270379410}
   employeeManager: {fileID: 1169751782}
 --- !u!114 &1668482768
 MonoBehaviour:
