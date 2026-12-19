@@ -8,18 +8,20 @@ using static UnityEditor.PlayerSettings;
 public class EmployeeManager : MonoBehaviour
 {
     public Vector2 originalPos;
-    public int strength, intelligence, moxie, perception;
+    public int strength, intelligence, moxie, perception, empNumber;
     public TMP_Text employeeText, employeeName;
     public RuntimeAnimatorController walking;
     public Sprite characterImage, characterKiss;
+    public GameObject button;
     public GameStateScript gameStateScript;
+    public DateRoomScript dateroomScript;
     public List<string> firstNames = new List<string>()
     {
-        "Ben ", "Joe ", "Yo ", "Warner ", "Bruno ", "Kyle ", "James ", "Michael ", "John ", "William ", "Jeffrey ", "Arthur ", "Billy "
+        "Ben ", "Joe ", "Yo ", "Warner ", "Bruno ", "Kyle ", "James ", "Michael ", "John ", "William ", "Jeffrey ", "Arthur ", "Billy ", "Elliot ", "Page "
     };
     public List<string> lastNames = new List<string>()
     {
-        "Jammin", "Mars", "Gurt", "Ballinger", "Burgess", "Barko", "Thornwood", "Doe", "Bobaguard", "Ilikemenderman", "Keeper", "Fellow"
+        "Jammin", "Mars", "Gurt", "Ballinger", "Burgess", "Barko", "Thornwood", "Doe", "Bobaguard", "Ilikemenderman", "Keeper", "Fellow", "Fenrir"
     };
     public List<Sprite> charcterImages = new List<Sprite>();
     public List<Sprite> charcterKisses = new List<Sprite>();
@@ -41,6 +43,10 @@ public class EmployeeManager : MonoBehaviour
     public void refreshText()
     {
         employeeText.text = "S I M P\r\n" + strength + " " + intelligence + " " + moxie + " " + perception;
+        PlayerPrefs.SetInt(empNumber + "Strength", strength);
+        PlayerPrefs.SetInt(empNumber + "Intelligence", intelligence);
+        PlayerPrefs.SetInt(empNumber + "Moxie", moxie);
+        PlayerPrefs.SetInt(empNumber + "Perception", perception);
     }
 
     public int[] getStats()
@@ -59,6 +65,10 @@ public class EmployeeManager : MonoBehaviour
     }
     public void StartUp()
     {
+        if (employeeName)
+        {
+
+        }
         int randomNum1 = Random.Range(0, firstNames.Count);
         int randomNum2 = Random.Range(0, lastNames.Count);
         int randomNum3 = Random.Range(0, charcterImages.Count);
