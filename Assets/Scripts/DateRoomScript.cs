@@ -337,6 +337,7 @@ public class DateRoomScript : MonoBehaviour
 
     public void clearSlot(int slot)
     {
+        print("Hel");
         if(activeDate == false) {
             if(slot == 1) {
                 startButton.SetActive(false);

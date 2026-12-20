@@ -85,16 +85,13 @@ public class DragManager : MonoBehaviour
                     currentCollider.gameObject.transform.position = detectedDollider.gameObject.transform.position;
                     detectedDollider.gameObject.GetComponent<DateRoomScript>().addDatePartner(currentCollider.gameObject);
                     lastRoom = detectedDollider.gameObject.GetComponent<DateRoomScript>();
-                    lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
                     currentCollider.GetComponent<Animator>().SetBool("Talking", true);
+                    print(detectedDollider.gameObject.name);
                 }
                 else
                 {
                     currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
-                    if (currentCollider.GetComponent<EmployeeManager>().inRoom)
-                    {
-                        //lastRoom.clearSlot(currentCollider.GetComponent<EmployeeManager>().roomNumber);
-                    }
+                    lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
                     currentCollider.GetComponent<Animator>().SetBool("Talking", false);
                 }
                 currentCollider.GetComponent<Animator>().SetBool("Walking", false);
@@ -107,6 +104,8 @@ public class DragManager : MonoBehaviour
                 currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
                 currentCollider.GetComponent<Animator>().SetBool("Talking", false);
                 currentCollider.GetComponent<Animator>().SetBool("Walking", false);
+                lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
+
                 detectedDollider = null;
                 
             }
