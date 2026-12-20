@@ -1,10 +1,6 @@
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
-using static Unity.Collections.AllocatorManager;
-using static UnityEditor.PlayerSettings;
 
 public class DragManager : MonoBehaviour
 {
