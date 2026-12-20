@@ -263,7 +263,7 @@ public class DateRoomScript : MonoBehaviour
     {
         if (partner1 == null)
         {
-            //if(partner2.GetComponent<EmployeeManager>() != null || partner2 == null || partner.GetComponent<EmployeeManager>() != null)
+            if(partner2 == null || partner2.GetComponent<EmployeeManager>() != null || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner1 = partner;
                 partner1.transform.position = new Vector2 (partner1.transform.position.x-1, partner1.transform.position.y);

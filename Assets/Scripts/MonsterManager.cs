@@ -7,10 +7,11 @@ using TMPro;
 public class MonsterManager : MonoBehaviour
 {
 
-    public int id, unlockCost, strP, intP, moxP, perP;
-    private Vector2 originalPos;
+    public int id, unlockCost, strP, intP, moxP, perP, roomNumber;
+    public Vector2 originalPos;
 
     public GameObject lockButton, sprite;
+    public Sprite characterImage;
     public bool datedRecently = false, activeDate = false;
 
     private const int ELDRITCH_COOLDOWN = 30;

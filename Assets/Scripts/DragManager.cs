@@ -40,15 +40,27 @@ public class DragManager : MonoBehaviour
             detectedDollider = Physics2D.OverlapPoint(pos, selectableLayer);
             if (detectedDollider != null)
             {
-                if (detectedDollider.gameObject.GetComponent<EmployeeManager>().inDate == false)
+                if (detectedDollider.gameObject.GetComponent<EmployeeManager>() != null)
                 {
-                    detectedDollider.GetComponent<Animator>().SetBool("Walking", true);
-                }
-                else
+                    if (detectedDollider.gameObject.GetComponent<EmployeeManager>().inDate == false)
+                    {
+                        detectedDollider.GetComponent<Animator>().SetBool("Walking", true);
+                    }
+                    else
+                    {
+                        return;
+                    }
+                } else if(detectedDollider.gameObject.GetComponent<MonsterManager>() != null)
                 {
-                    return;
+                    if (detectedDollider.gameObject.GetComponent<MonsterManager>().activeDate == false)
+                    {
+                        detectedDollider.GetComponent<Animator>().SetBool("Walking", true);
+                    }
+                    else
+                    {
+                        return;
+                    }
                 }
-                    
                 
             }
         }
@@ -57,6 +69,13 @@ public class DragManager : MonoBehaviour
             if (detectedDollider.gameObject.GetComponent<EmployeeManager>() != null)
             {
                 if (detectedDollider.gameObject.GetComponent<EmployeeManager>().inDate == true)
+                {
+                    return;
+                }
+            }
+            else if(detectedDollider.gameObject.GetComponent<MonsterManager>() != null)
+            {
+                if (detectedDollider.gameObject.GetComponent<MonsterManager>().activeDate == true)
                 {
                     return;
                 }
@@ -77,42 +96,80 @@ public class DragManager : MonoBehaviour
             
             if (detectedDollider != currentCollider)
             {
-                if (Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.x - currentCollider.gameObject.transform.position.x) < 0.5f && Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.y - currentCollider.gameObject.transform.position.y) < 0.5f)
+                if(currentCollider.gameObject.GetComponent<EmployeeManager>() != null) {
+                    if (Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.x - currentCollider.gameObject.transform.position.x) < 0.5f && Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.y - currentCollider.gameObject.transform.position.y) < 0.5f)
+                    {
+                        characterInfo.SetActive(true);
+                        characterInfoUI.SetActive(true);
+                        //characterImage.GetComponent<SpriteRenderer>().sprite = currentCollider.gameObject.GetComponent<EmployeeManager>().characterImage;
+                        empName.text = currentCollider.gameObject.GetComponent<EmployeeManager>().employeeName.text;
+                        RefreshText();
+                    }
+                    if (detectedDollider != null)
+                    {
+                        
+                        currentCollider.gameObject.transform.position = detectedDollider.gameObject.transform.position;
+                        detectedDollider.gameObject.GetComponent<DateRoomScript>().addDatePartner(currentCollider.gameObject);
+                        lastRoom = detectedDollider.gameObject.GetComponent<DateRoomScript>();
+                        currentCollider.GetComponent<Animator>().SetBool("Talking", true);
+                        print(detectedDollider.gameObject.name);
+                    }
+                    else
+                    {
+                        currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
+                        lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
+                        currentCollider.GetComponent<Animator>().SetBool("Talking", false);
+                    }
+                    currentCollider.GetComponent<SpriteRenderer>().sortingOrder = 3;
+                    currentCollider.GetComponent<Animator>().SetBool("Walking", false);
+                    detectedDollider = null;
+                } else if(currentCollider.gameObject.GetComponent<MonsterManager>() != null)
                 {
-                    characterInfo.SetActive(true);
-                    characterInfoUI.SetActive(true);
-                    characterImage.GetComponent<SpriteRenderer>().sprite = currentCollider.gameObject.GetComponent<EmployeeManager>().characterImage;
-                    empName.text = currentCollider.gameObject.GetComponent<EmployeeManager>().employeeName.text;
-                    RefreshText();
+                    if (Mathf.Abs(currentCollider.gameObject.GetComponent<MonsterManager>().originalPos.x - currentCollider.gameObject.transform.position.x) < 0.5f && Mathf.Abs(currentCollider.gameObject.GetComponent<MonsterManager>().originalPos.y - currentCollider.gameObject.transform.position.y) < 0.5f)
+                    {
+                        characterInfo.SetActive(true);
+                        characterInfoUI.SetActive(true);
+                        //characterImage.GetComponent<SpriteRenderer>().sprite = currentCollider.gameObject.GetComponent<MonsterManager>().characterImage;
+                        empName.text = currentCollider.gameObject.GetComponent<MonsterManager>().nameText.text;
+                        RefreshText();
+                    }
+                    if (detectedDollider != null)
+                    {
+                        
+                        currentCollider.gameObject.transform.position = detectedDollider.gameObject.transform.position;
+                        detectedDollider.gameObject.GetComponent<DateRoomScript>().addDatePartner(currentCollider.gameObject);
+                        lastRoom = detectedDollider.gameObject.GetComponent<DateRoomScript>();
+                        currentCollider.GetComponent<Animator>().SetBool("Talking", true);
+                        print(detectedDollider.gameObject.name);
+                    }
+                    else
+                    {
+                        currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<MonsterManager>().originalPos;
+                        lastRoom.clearSlot(currentCollider.gameObject.GetComponent<MonsterManager>().roomNumber);
+                        currentCollider.GetComponent<Animator>().SetBool("Talking", false);
+                    }
+                    currentCollider.GetComponent<SpriteRenderer>().sortingOrder = 3;
+                    currentCollider.GetComponent<Animator>().SetBool("Walking", false);
+                    detectedDollider = null;
                 }
-                if (detectedDollider != null)
-                {
-                    
-                    currentCollider.gameObject.transform.position = detectedDollider.gameObject.transform.position;
-                    detectedDollider.gameObject.GetComponent<DateRoomScript>().addDatePartner(currentCollider.gameObject);
-                    lastRoom = detectedDollider.gameObject.GetComponent<DateRoomScript>();
-                    currentCollider.GetComponent<Animator>().SetBool("Talking", true);
-                    print(detectedDollider.gameObject.name);
-                }
-                else
-                {
-                    currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
-                    lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
-                    currentCollider.GetComponent<Animator>().SetBool("Talking", false);
-                }
-                currentCollider.GetComponent<SpriteRenderer>().sortingOrder = 3;
-                currentCollider.GetComponent<Animator>().SetBool("Walking", false);
-                detectedDollider = null;
                 
             }
             else
             {
-                print(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.x + " " + currentCollider.gameObject.transform.position.x);
-                currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
-                currentCollider.GetComponent<Animator>().SetBool("Talking", false);
-                currentCollider.GetComponent<Animator>().SetBool("Walking", false);
-                currentCollider.GetComponent<SpriteRenderer>().sortingOrder = 3;
-                lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
+                if(currentCollider.gameObject.GetComponent<EmployeeManager>() != null) {
+                    currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
+                    currentCollider.GetComponent<Animator>().SetBool("Talking", false);
+                    currentCollider.GetComponent<Animator>().SetBool("Walking", false);
+                    currentCollider.GetComponent<SpriteRenderer>().sortingOrder = 3;
+                    lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
+                } else if(currentCollider.gameObject.GetComponent<MonsterManager>() != null)
+                {
+                    currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<MonsterManager>().originalPos;
+                    currentCollider.GetComponent<Animator>().SetBool("Talking", false);
+                    currentCollider.GetComponent<Animator>().SetBool("Walking", false);
+                    currentCollider.GetComponent<SpriteRenderer>().sortingOrder = 3;
+                    lastRoom.clearSlot(currentCollider.gameObject.GetComponent<MonsterManager>().roomNumber);
+                }
 
                 detectedDollider = null;
                 
