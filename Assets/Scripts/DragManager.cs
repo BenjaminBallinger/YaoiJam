@@ -61,6 +61,7 @@ public class DragManager : MonoBehaviour
             mousePos = Input.mousePosition;
             pos = Camera.main.ScreenToWorldPoint(mousePos);
             detectedDollider.gameObject.transform.position = pos;
+            detectedDollider.GetComponent<SpriteRenderer>().sortingOrder = 5;
         }
         if (Input.GetMouseButtonUp(0) && detectedDollider != null)
         {
@@ -94,6 +95,7 @@ public class DragManager : MonoBehaviour
                     lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
                     currentCollider.GetComponent<Animator>().SetBool("Talking", false);
                 }
+                detectedDollider.GetComponent<SpriteRenderer>().sortingOrder = 3;
                 currentCollider.GetComponent<Animator>().SetBool("Walking", false);
                 detectedDollider = null;
                 
@@ -104,6 +106,7 @@ public class DragManager : MonoBehaviour
                 currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
                 currentCollider.GetComponent<Animator>().SetBool("Talking", false);
                 currentCollider.GetComponent<Animator>().SetBool("Walking", false);
+                detectedDollider.GetComponent<SpriteRenderer>().sortingOrder = 3;
                 lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
 
                 detectedDollider = null;
