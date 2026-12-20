@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -9,6 +10,7 @@ public class DragManager : MonoBehaviour
 {
     public GameObject characterInfo, characterInfoUI;
     public GameObject characterImage;
+    public DateRoomScript lastRoom;
     public TextMeshProUGUI empName;
     public TextMeshProUGUI stats;
     public Vector2 mousePos, pos;
@@ -33,18 +35,29 @@ public class DragManager : MonoBehaviour
             {
                 return;
             }
-            
             mousePos = Input.mousePosition;
             pos = Camera.main.ScreenToWorldPoint(mousePos);
             detectedDollider = Physics2D.OverlapPoint(pos, selectableLayer);
-
             if (detectedDollider != null)
             {
-                detectedDollider.GetComponent<Animator>().SetBool("Walking", true);
+                if (detectedDollider.gameObject.GetComponent<EmployeeManager>().inDate == false)
+                {
+                    detectedDollider.GetComponent<Animator>().SetBool("Walking", true);
+                }
+                else
+                {
+                    return;
+                }
+                    
+                
             }
         }
         if (detectedDollider != null)
         {
+            if (detectedDollider.gameObject.GetComponent<EmployeeManager>().inDate == true)
+            {
+                return;
+            }
             mousePos = Input.mousePosition;
             pos = Camera.main.ScreenToWorldPoint(mousePos);
             detectedDollider.gameObject.transform.position = pos;
@@ -55,6 +68,7 @@ public class DragManager : MonoBehaviour
             mousePos = Input.mousePosition;
             pos = Camera.main.ScreenToWorldPoint(mousePos);
             detectedDollider = Physics2D.OverlapPoint(pos, dropableLayer);
+            
             if (detectedDollider != currentCollider)
             {
                 if (Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.x - currentCollider.gameObject.transform.position.x) < 0.5f && Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.y - currentCollider.gameObject.transform.position.y) < 0.5f)
@@ -67,12 +81,20 @@ public class DragManager : MonoBehaviour
                 }
                 if (detectedDollider != null)
                 {
+                    
                     currentCollider.gameObject.transform.position = detectedDollider.gameObject.transform.position;
+                    detectedDollider.gameObject.GetComponent<DateRoomScript>().addDatePartner(currentCollider.gameObject);
+                    lastRoom = detectedDollider.gameObject.GetComponent<DateRoomScript>();
+                    lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
                     currentCollider.GetComponent<Animator>().SetBool("Talking", true);
                 }
                 else
                 {
                     currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
+                    if (currentCollider.GetComponent<EmployeeManager>().inRoom)
+                    {
+                        //lastRoom.clearSlot(currentCollider.GetComponent<EmployeeManager>().roomNumber);
+                    }
                     currentCollider.GetComponent<Animator>().SetBool("Talking", false);
                 }
                 currentCollider.GetComponent<Animator>().SetBool("Walking", false);

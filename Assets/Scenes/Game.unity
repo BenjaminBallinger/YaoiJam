@@ -3495,7 +3495,7 @@ GameObject:
   - component: {fileID: 367402102}
   - component: {fileID: 367402104}
   - component: {fileID: 367402103}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Room0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6842,6 +6842,9 @@ MonoBehaviour:
   moxie: 1
   perception: 1
   empNumber: 0
+  roomNumber: 0
+  inDate: 0
+  inRoom: 0
   employeeText: {fileID: 1836020041}
   employeeName: {fileID: 1610537743}
   walking: {fileID: 0}
@@ -7212,6 +7215,7 @@ MonoBehaviour:
   characterInfo: {fileID: 581450255}
   characterInfoUI: {fileID: 2109538124}
   characterImage: {fileID: 1578047580}
+  lastRoom: {fileID: 0}
   empName: {fileID: 1906257952}
   stats: {fileID: 1467223896}
   mousePos: {x: 0, y: 0}
@@ -7237,7 +7241,7 @@ GameObject:
   - component: {fileID: 839078595}
   - component: {fileID: 839078597}
   - component: {fileID: 839078596}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Room1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9157,7 +9161,7 @@ GameObject:
   - component: {fileID: 1116238050}
   - component: {fileID: 1116238052}
   - component: {fileID: 1116238051}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Room2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9529,8 +9533,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 5.79, y: 2.9}
+  m_AnchoredPosition: {x: 0, y: -0.0203}
+  m_SizeDelta: {x: 5.79, y: 2.9405}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &1137872897
 Canvas:
@@ -10125,6 +10129,9 @@ MonoBehaviour:
   moxie: 1
   perception: 1
   empNumber: 1
+  roomNumber: 0
+  inDate: 0
+  inRoom: 0
   employeeText: {fileID: 1056531841}
   employeeName: {fileID: 1371138673}
   walking: {fileID: 0}
@@ -10732,7 +10739,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1270858279
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11812,6 +11819,9 @@ MonoBehaviour:
   moxie: 1
   perception: 1
   empNumber: 3
+  roomNumber: 0
+  inDate: 0
+  inRoom: 0
   employeeText: {fileID: 420714599}
   employeeName: {fileID: 55529949}
   walking: {fileID: 0}
@@ -12366,7 +12376,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1452100017
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12654,7 +12664,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1470065994
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13353,6 +13363,9 @@ MonoBehaviour:
   moxie: 1
   perception: 1
   empNumber: 2
+  roomNumber: 0
+  inDate: 0
+  inRoom: 0
   employeeText: {fileID: 1827474294}
   employeeName: {fileID: 1923314073}
   walking: {fileID: 0}
@@ -14387,7 +14400,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1668482766
 RectTransform:
   m_ObjectHideFlags: 0
@@ -15682,7 +15695,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 3.1957843, y: 0, z: 0, w: 0}
+  m_margin: {x: -0.0060512433, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -15712,8 +15725,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.245, y: -0.058}
-  m_SizeDelta: {x: 4, y: 1}
+  m_AnchoredPosition: {x: 1.3559, y: -0.058}
+  m_SizeDelta: {x: 0.7982, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1839545301
 GameObject:

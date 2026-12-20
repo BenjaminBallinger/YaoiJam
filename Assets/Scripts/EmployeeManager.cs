@@ -8,7 +8,8 @@ using static UnityEditor.PlayerSettings;
 public class EmployeeManager : MonoBehaviour
 {
     public Vector2 originalPos;
-    public int strength, intelligence, moxie, perception, empNumber;
+    public int strength, intelligence, moxie, perception, empNumber, roomNumber;
+    public bool inDate, inRoom;
     public TMP_Text employeeText, employeeName;
     public RuntimeAnimatorController walking;
     public Sprite characterImage, characterKiss;

@@ -9,6 +9,7 @@ public class DateRoomScript : MonoBehaviour
     public GameObject image, gameStateObject;
     private GameStateScript gameStateScript;
     public Canvas canvas;
+    public IEnumerator thingToStop;
     public GameObject lockButton, startButton, finishButton;
     public TMP_Text lockButtonText, moneyRewardText, rumorRewardText, qualityText, splashText;
 
@@ -264,17 +265,20 @@ public class DateRoomScript : MonoBehaviour
     {
         if (partner1 == null)
         {
-            if(partner2.GetComponent<EmployeeManager>() != null || partner2 == null || partner.GetComponent<EmployeeManager>() != null)
+            //if(partner2.GetComponent<EmployeeManager>() != null || partner2 == null || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner1 = partner;
+                partner1.transform.position = new Vector2 (partner1.transform.position.x-1, partner1.transform.position.y);
+                partner1.GetComponent<EmployeeManager>().inRoom = true;
+                partner1.GetComponent<EmployeeManager>().roomNumber = 1;
                 occupied = true;
                 if(partner2 != null) startButton.SetActive(true);
                 if(partner.GetComponent<MonsterManager>() != null)
                 {
                     partner.GetComponent<MonsterManager>().roomScript = this;
                 }
-                StopCoroutine(autoEmptyRoom());
-                StartCoroutine(autoEmptyRoom());
+                //StopForReals();
+                //thingToStop = autoEmptyRoom();
             }
         }
         else if (partner2 == null)
@@ -282,21 +286,35 @@ public class DateRoomScript : MonoBehaviour
             if(partner1.GetComponent<EmployeeManager>() != null || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner2 = partner;
+                partner2.transform.position = new Vector2(partner2.transform.position.x +1, partner2.transform.position.y);
+                partner1.GetComponent<EmployeeManager>().inRoom = true;
+                partner1.GetComponent<EmployeeManager>().roomNumber = 2;
+                partner2.GetComponent<SpriteRenderer>().flipX = true;
                 occupied = true;
                 startButton.SetActive(true);
                 if(partner.GetComponent<MonsterManager>() != null)
                 {
                     partner.GetComponent<MonsterManager>().roomScript = this;
                 }
-                StopCoroutine(autoEmptyRoom());
-                StartCoroutine(autoEmptyRoom());
+                //StopForReals();
+                //thingToStop = autoEmptyRoom();
+
+                
+
+
+                //StartCoroutine(autoEmptyRoom());
             }
         } else
         {
             Debug.Log("Date Room is full");
+            partner.transform.position = partner.GetComponent<EmployeeManager>().originalPos;
         }
     }
-
+    public void StopForReals()
+    {
+        StopCoroutine(thingToStop);
+        thingToStop = null;
+    }
     IEnumerator autoEmptyRoom()
     {
         yield return new WaitForSeconds(5f);
@@ -311,11 +329,13 @@ public class DateRoomScript : MonoBehaviour
         if(partner1 != null && partner2 != null)
         {
             startButton.SetActive(false);
+            partner1.GetComponent<EmployeeManager>().inDate = true;
+            partner2.GetComponent<EmployeeManager>().inDate = true;
             StartCoroutine(DateRolls());
         }
     }
 
-    private void clearSlot(int slot)
+    public void clearSlot(int slot)
     {
         if(activeDate == false) {
             if(slot == 1) {
@@ -327,6 +347,10 @@ public class DateRoomScript : MonoBehaviour
                 {
                     partner1.GetComponent<MonsterManager>().returnToSlot();
                 }
+                partner1.GetComponent<EmployeeManager>().inDate = false;
+                partner1.GetComponent<Animator>().SetBool("Kissing", false);
+                partner1.GetComponent<Animator>().SetBool("Scared", false);
+                partner1.GetComponent<Animator>().SetBool("Talking", false);
                 partner1 = null;
                 //return partner to their normal place
             }
@@ -339,6 +363,11 @@ public class DateRoomScript : MonoBehaviour
                 {
                     partner2.GetComponent<MonsterManager>().returnToSlot();
                 }
+                partner2.GetComponent<EmployeeManager>().inDate = false;
+                partner2.GetComponent<Animator>().SetBool("Kissing", false);
+                partner2.GetComponent<Animator>().SetBool("Scared", false);
+                partner2.GetComponent<Animator>().SetBool("Talking", false);
+                partner2.GetComponent<SpriteRenderer>().flipX = false;
                 partner2 = null;
                 //return partner to their normal place
             }
@@ -349,7 +378,22 @@ public class DateRoomScript : MonoBehaviour
     private void unlockFinishButton()
     {
         calculateReward();
-        splashText.gameObject.SetActive(false);
+        if (quality < 50)
+        {
+            partner1.GetComponent<Animator>().SetBool("Scared", true);
+            partner2.GetComponent<Animator>().SetBool("Scared", true);
+        }
+        else if (quality > 50)
+        {
+            partner1.GetComponent<Animator>().SetBool("Kissing", true);
+            partner2.GetComponent<Animator>().SetBool("Kissing", true);
+        }
+        else
+        {
+            partner1.GetComponent<Animator>().SetBool("Talking", false);
+            partner2.GetComponent<Animator>().SetBool("Talking", false);
+        }
+            splashText.gameObject.SetActive(false);
         moneyRewardText.text = "Money Earned: $" + moneyReward.ToString();
         rumorRewardText.text = "Rumors Silenced: " + rumorReward.ToString();
         finishButton.SetActive(true);
@@ -358,6 +402,9 @@ public class DateRoomScript : MonoBehaviour
 
     public void failDate()
     {
+        print("Test Fail");
+        partner1.GetComponent<Animator>().SetBool("Scared", true);
+        partner2.GetComponent<Animator>().SetBool("Scared", true);
         StopCoroutine(DateRolls());
         quality = 0;
         qualityText.text = quality.ToString() + "%";
@@ -380,6 +427,9 @@ public class DateRoomScript : MonoBehaviour
 
     public void passDate()
     {
+        print("Test pass");
+        partner1.GetComponent<Animator>().SetBool("Kissing", true);
+        partner2.GetComponent<Animator>().SetBool("Kissing", true);
         StopCoroutine(DateRolls());
         quality = 100;
         qualityText.text = quality.ToString() + "%";
