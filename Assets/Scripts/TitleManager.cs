@@ -21,7 +21,7 @@ public class TitleManager : MonoBehaviour
     }
     public void Continue()
     {
-        //May not be needed if we don't save anything idk
+        SceneManager.LoadScene(1);
     }
     public void Exit()
     {
