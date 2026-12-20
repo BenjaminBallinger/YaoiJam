@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using static UnityEditor.PlayerSettings;
@@ -47,6 +48,22 @@ public class EmployeeManager : MonoBehaviour
 
     public void refreshText()
     {
+        if (strength == 0)
+        {
+            strength = 1;
+        }
+        if (intelligence == 0)
+        {
+            intelligence = 1;
+        }
+        if (moxie == 0)
+        {
+            moxie = 1;
+        }
+        if (perception == 0)
+        {
+            perception = 1;
+        }
         employeeText.text = "S: " + strength + "\r\nI: " + intelligence + "\r\nM: " + moxie + "\r\nP: " + perception;
         PlayerPrefs.SetInt(empNumber + "Strength", strength);
         PlayerPrefs.SetInt(empNumber + "Intelligence", intelligence);
