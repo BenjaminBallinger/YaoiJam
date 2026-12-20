@@ -16,6 +16,7 @@ public class TitleManager : MonoBehaviour
     }
     public void NewGame()
     {
+        PlayerPrefs.DeleteAll();
         SceneManager.LoadScene(1);
     }
     public void Continue()
