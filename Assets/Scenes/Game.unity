@@ -739,12 +739,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
+  id: 1
   unlockCost: 500
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
+  strP: 5
+  intP: 7
+  moxP: 7
+  perP: 1
   roomNumber: 0
   strPKnown: 0
   intPKnown: 0
@@ -757,6 +757,7 @@ MonoBehaviour:
   datedRecently: 0
   activeDate: 0
   unlocked: 0
+  goodDate: 0
   randomBehaviorMin: 0
   randomBehaviorMax: 0
   roomScript: {fileID: 0}
@@ -4137,7 +4138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
+  id: 3
   unlockCost: 5000
   strP: 6
   intP: 7
@@ -4155,6 +4156,7 @@ MonoBehaviour:
   datedRecently: 0
   activeDate: 0
   unlocked: 0
+  goodDate: 0
   randomBehaviorMin: 0
   randomBehaviorMax: 0
   roomScript: {fileID: 0}
@@ -4496,6 +4498,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f30f18f8ab216c48afed2b04fa0858c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  id: 1
   unlocked: 0
   image: {fileID: 0}
   gameStateObject: {fileID: 892029382}
@@ -7380,6 +7383,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   money: 1
+  hasWon: 0
   infoCanvas: {fileID: 897546811}
   rumorBar: {fileID: 1053819537}
   monsters:
@@ -11448,6 +11452,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f30f18f8ab216c48afed2b04fa0858c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  id: 0
   unlocked: 1
   image: {fileID: 0}
   gameStateObject: {fileID: 892029382}
@@ -12355,7 +12360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
+  id: 5
   unlockCost: 25000
   strP: 7
   intP: 6
@@ -12373,6 +12378,7 @@ MonoBehaviour:
   datedRecently: 0
   activeDate: 0
   unlocked: 0
+  goodDate: 0
   randomBehaviorMin: 0
   randomBehaviorMax: 0
   roomScript: {fileID: 0}
@@ -14445,7 +14451,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
+  id: 4
   unlockCost: 10000
   strP: 10
   intP: 5
@@ -14463,6 +14469,7 @@ MonoBehaviour:
   datedRecently: 0
   activeDate: 0
   unlocked: 0
+  goodDate: 0
   randomBehaviorMin: 0
   randomBehaviorMax: 0
   roomScript: {fileID: 0}
@@ -18306,6 +18313,7 @@ MonoBehaviour:
   datedRecently: 0
   activeDate: 0
   unlocked: 0
+  goodDate: 0
   randomBehaviorMin: 0
   randomBehaviorMax: 0
   roomScript: {fileID: 0}
@@ -18385,6 +18393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f30f18f8ab216c48afed2b04fa0858c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  id: 2
   unlocked: 0
   image: {fileID: 0}
   gameStateObject: {fileID: 892029382}
@@ -20740,7 +20749,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
+  id: 2
   unlockCost: 2500
   strP: 5
   intP: 3
@@ -20758,6 +20767,7 @@ MonoBehaviour:
   datedRecently: 0
   activeDate: 0
   unlocked: 0
+  goodDate: 0
   randomBehaviorMin: 0
   randomBehaviorMax: 0
   roomScript: {fileID: 0}

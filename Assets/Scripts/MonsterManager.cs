@@ -39,6 +39,8 @@ public class MonsterManager : MonoBehaviour
         gameStateScript = gameStateObject.GetComponent<GameStateScript>();
         //sprite = gameObject.transform.Find("MonsterSprite").gameObject;
         lockButton = canvas.GetComponent<RectTransform>().Find("LockButton").gameObject;
+        Debug.Log(PlayerPrefs.GetInt("monster"+id) + " " + ("monster"+id));
+        unlocked = PlayerPrefs.GetInt("monster"+id) ==1;
 
         if(unlocked)
         {
@@ -76,6 +78,7 @@ public class MonsterManager : MonoBehaviour
             statsText.text = "S I M P\r\n" + "? ? ? ?";
             nameText.gameObject.SetActive(true);
             statsText.gameObject.SetActive(true);
+            PlayerPrefs.SetInt("monster"+id, 1);
         }
         
     }

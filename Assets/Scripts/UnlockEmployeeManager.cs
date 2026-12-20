@@ -3,12 +3,13 @@ using UnityEngine;
 public class UnlockEmployeeManager : MonoBehaviour
 {
     public int unlockCost;
+    public bool startUnlock;
     public GameStateScript gameStateScript;
     public EmployeeManager employeeManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if(unlockCost == 0)
+        if(startUnlock)
         {
             UnlockNewEmp();
         }
@@ -21,10 +22,9 @@ public class UnlockEmployeeManager : MonoBehaviour
     }
     public void UnlockNewEmp()
     {
-        if (gameStateScript.money >= unlockCost)
+        if (gameStateScript.money >= unlockCost || startUnlock)
         {
-            gameStateScript.money -= unlockCost;
-            if(unlockCost == 0) unlockCost = 100;
+            if(!startUnlock) gameStateScript.money -= unlockCost;
             employeeManager.StartUp();
             this.gameObject.SetActive(false);
         }
