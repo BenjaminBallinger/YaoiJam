@@ -4152,6 +4152,8 @@ MonoBehaviour:
   partner1: {fileID: 0}
   partner2: {fileID: 0}
   roomCost: 50
+  employeeStats: 
+  MonsterManagerPrefs: 
   quality: 0
   moneyReward: 0
   rumorReward: 0
@@ -6606,8 +6608,17 @@ MonoBehaviour:
   money: 1
   infoCanvas: {fileID: 897546811}
   rumorBar: {fileID: 1053819537}
-  monsters: []
-  dateRooms: []
+  monsters:
+  - {fileID: 1829126896}
+  - {fileID: 122794286}
+  - {fileID: 2090842550}
+  - {fileID: 526751309}
+  - {fileID: 1514607690}
+  - {fileID: 1398550334}
+  dateRooms:
+  - {fileID: 1308178818}
+  - {fileID: 588339245}
+  - {fileID: 1831214873}
   moneyText: {fileID: 1180129866}
   rumorProgress: 0
   rumorSpeed: 0.35
@@ -10203,6 +10214,8 @@ MonoBehaviour:
   partner1: {fileID: 0}
   partner2: {fileID: 0}
   roomCost: 0
+  employeeStats: 
+  MonsterManagerPrefs: 
   quality: 0
   moneyReward: 0
   rumorReward: 0
@@ -16552,6 +16565,8 @@ MonoBehaviour:
   partner1: {fileID: 0}
   partner2: {fileID: 0}
   roomCost: 1500
+  employeeStats: 
+  MonsterManagerPrefs: 
   quality: 0
   moneyReward: 0
   rumorReward: 0
