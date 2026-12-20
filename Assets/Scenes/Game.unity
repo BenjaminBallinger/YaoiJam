@@ -614,7 +614,7 @@ GameObject:
   - component: {fileID: 144777290}
   - component: {fileID: 144777292}
   - component: {fileID: 144777291}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -923,7 +923,7 @@ GameObject:
   - component: {fileID: 234464728}
   - component: {fileID: 234464730}
   - component: {fileID: 234464729}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1093,7 +1093,7 @@ GameObject:
   - component: {fileID: 238190673}
   - component: {fileID: 238190675}
   - component: {fileID: 238190674}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1519,7 +1519,7 @@ GameObject:
   - component: {fileID: 291053184}
   - component: {fileID: 291053183}
   - component: {fileID: 291053182}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: LockButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2054,7 +2054,7 @@ GameObject:
   - component: {fileID: 351058231}
   - component: {fileID: 351058233}
   - component: {fileID: 351058232}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: MoneyReward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2182,37 +2182,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 351058230}
   m_CullTransparentMesh: 1
---- !u!1 &354610915
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 354610916}
-  m_Layer: 0
-  m_Name: Bars
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &354610916
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 354610915}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.3000001, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 535545453}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &367583721
 GameObject:
   m_ObjectHideFlags: 0
@@ -2383,7 +2352,7 @@ GameObject:
   - component: {fileID: 412439012}
   - component: {fileID: 412439011}
   - component: {fileID: 412439010}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: StartDateButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3798,38 +3767,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &535545451
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 535545453}
-  m_Layer: 0
-  m_Name: EmployeeArea
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &535545453
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 535545451}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.89, y: -3.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 354610916}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &552753723
 GameObject:
   m_ObjectHideFlags: 0
@@ -3965,7 +3902,7 @@ GameObject:
   m_Component:
   - component: {fileID: 582195037}
   - component: {fileID: 582195038}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4057,7 +3994,7 @@ GameObject:
   - component: {fileID: 588339244}
   - component: {fileID: 588339246}
   - component: {fileID: 588339245}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Room1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4171,7 +4108,7 @@ GameObject:
   - component: {fileID: 603068034}
   - component: {fileID: 603068036}
   - component: {fileID: 603068035}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: DateRoomCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4493,7 +4430,7 @@ GameObject:
   - component: {fileID: 654375152}
   - component: {fileID: 654375151}
   - component: {fileID: 654375150}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: LockButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4625,7 +4562,7 @@ GameObject:
   - component: {fileID: 669655618}
   - component: {fileID: 669655620}
   - component: {fileID: 669655619}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4762,7 +4699,7 @@ GameObject:
   - component: {fileID: 710078958}
   - component: {fileID: 710078960}
   - component: {fileID: 710078959}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: QualityLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4932,7 +4869,7 @@ GameObject:
   - component: {fileID: 722898743}
   - component: {fileID: 722898745}
   - component: {fileID: 722898744}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: QualityLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5575,7 +5512,7 @@ MonoBehaviour:
   characterImage: {fileID: 0}
   characterKiss: {fileID: 0}
   button: {fileID: 1470065993}
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 892029383}
   dateroomScript: {fileID: 0}
   firstNames:
   - 'Ben '
@@ -5767,7 +5704,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3966044189379602213, guid: 752a999bd8e6d894ebece9ed91c0ba3f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6409,7 +6346,7 @@ GameObject:
   - component: {fileID: 880349755}
   - component: {fileID: 880349754}
   - component: {fileID: 880349753}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: StartDateButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6699,7 +6636,7 @@ GameObject:
   - component: {fileID: 941254329}
   - component: {fileID: 941254328}
   - component: {fileID: 941254327}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: FinishDateButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7111,7 +7048,7 @@ GameObject:
   - component: {fileID: 956866245}
   - component: {fileID: 956866247}
   - component: {fileID: 956866246}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: SplashText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7250,7 +7187,7 @@ GameObject:
   - component: {fileID: 976623934}
   - component: {fileID: 976623936}
   - component: {fileID: 976623935}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: DateRoomCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7721,7 +7658,7 @@ GameObject:
   - component: {fileID: 1023478516}
   - component: {fileID: 1023478518}
   - component: {fileID: 1023478517}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: RumorReward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8977,7 +8914,7 @@ GameObject:
   - component: {fileID: 1160012469}
   - component: {fileID: 1160012471}
   - component: {fileID: 1160012470}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: DateRoomCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9119,7 +9056,7 @@ MonoBehaviour:
   characterImage: {fileID: 0}
   characterKiss: {fileID: 0}
   button: {fileID: 1668482765}
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 892029383}
   dateroomScript: {fileID: 0}
   firstNames:
   - 'Ben '
@@ -9311,7 +9248,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3966044189379602213, guid: 752a999bd8e6d894ebece9ed91c0ba3f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9348,7 +9285,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1176653032}
   - component: {fileID: 1176653033}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9789,7 +9726,7 @@ GameObject:
   - component: {fileID: 1241725961}
   - component: {fileID: 1241725963}
   - component: {fileID: 1241725962}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: MoneyReward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9970,7 +9907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 0
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 892029383}
   employeeManager: {fileID: 1418982920}
 --- !u!114 &1270858281
 MonoBehaviour:
@@ -10077,7 +10014,7 @@ GameObject:
   - component: {fileID: 1304518088}
   - component: {fileID: 1304518090}
   - component: {fileID: 1304518089}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: SplashText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10215,7 +10152,7 @@ GameObject:
   - component: {fileID: 1308178817}
   - component: {fileID: 1308178819}
   - component: {fileID: 1308178818}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Room0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10510,7 +10447,7 @@ GameObject:
   - component: {fileID: 1366135766}
   - component: {fileID: 1366135768}
   - component: {fileID: 1366135767}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: RumorReward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10878,7 +10815,7 @@ GameObject:
   - component: {fileID: 1401250586}
   - component: {fileID: 1401250585}
   - component: {fileID: 1401250584}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: FinishDateButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11013,7 +10950,7 @@ GameObject:
   - component: {fileID: 1410314892}
   - component: {fileID: 1410314891}
   - component: {fileID: 1410314890}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: FinishDateButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11184,7 +11121,7 @@ MonoBehaviour:
   characterImage: {fileID: 0}
   characterKiss: {fileID: 0}
   button: {fileID: 1270858278}
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 892029383}
   dateroomScript: {fileID: 0}
   firstNames:
   - 'Ben '
@@ -11376,7 +11313,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3966044189379602213, guid: 752a999bd8e6d894ebece9ed91c0ba3f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -11759,7 +11696,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 0
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 892029383}
   employeeManager: {fileID: 1543918243}
 --- !u!114 &1452100019
 MonoBehaviour:
@@ -12188,7 +12125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 0
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 892029383}
   employeeManager: {fileID: 797517516}
 --- !u!114 &1470065996
 MonoBehaviour:
@@ -12925,7 +12862,7 @@ MonoBehaviour:
   characterImage: {fileID: 0}
   characterKiss: {fileID: 0}
   button: {fileID: 1452100016}
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 892029383}
   dateroomScript: {fileID: 0}
   firstNames:
   - 'Ben '
@@ -13117,7 +13054,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3966044189379602213, guid: 752a999bd8e6d894ebece9ed91c0ba3f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -13155,7 +13092,7 @@ GameObject:
   - component: {fileID: 1573750239}
   - component: {fileID: 1573750241}
   - component: {fileID: 1573750240}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: QualityLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13736,7 +13673,7 @@ GameObject:
   - component: {fileID: 1610769636}
   - component: {fileID: 1610769638}
   - component: {fileID: 1610769637}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: MoneyReward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14278,7 +14215,7 @@ GameObject:
   - component: {fileID: 1658317288}
   - component: {fileID: 1658317290}
   - component: {fileID: 1658317289}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14555,7 +14492,7 @@ GameObject:
   - component: {fileID: 1667612714}
   - component: {fileID: 1667612713}
   - component: {fileID: 1667612712}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: LockButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14729,7 +14666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 0
-  gameStateScript: {fileID: 0}
+  gameStateScript: {fileID: 892029383}
   employeeManager: {fileID: 1169751782}
 --- !u!114 &1668482768
 MonoBehaviour:
@@ -14836,7 +14773,7 @@ GameObject:
   - component: {fileID: 1668997197}
   - component: {fileID: 1668997199}
   - component: {fileID: 1668997198}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: RumorReward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15106,7 +15043,7 @@ GameObject:
   - component: {fileID: 1732874667}
   - component: {fileID: 1732874669}
   - component: {fileID: 1732874668}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15434,7 +15371,7 @@ GameObject:
   - component: {fileID: 1768946642}
   - component: {fileID: 1768946644}
   - component: {fileID: 1768946643}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15571,7 +15508,7 @@ GameObject:
   - component: {fileID: 1773952399}
   - component: {fileID: 1773952401}
   - component: {fileID: 1773952400}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15710,7 +15647,7 @@ GameObject:
   - component: {fileID: 1774280936}
   - component: {fileID: 1774280938}
   - component: {fileID: 1774280937}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16350,7 +16287,7 @@ GameObject:
   - component: {fileID: 1831214872}
   - component: {fileID: 1831214874}
   - component: {fileID: 1831214873}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Room2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16745,7 +16682,7 @@ GameObject:
   - component: {fileID: 1857603744}
   - component: {fileID: 1857603746}
   - component: {fileID: 1857603745}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: SplashText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18079,7 +18016,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1997287847}
   - component: {fileID: 1997287848}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18642,7 +18579,7 @@ GameObject:
   - component: {fileID: 2125458939}
   - component: {fileID: 2125458938}
   - component: {fileID: 2125458937}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: StartDateButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18911,7 +18848,6 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 857639467}
-  - {fileID: 535545453}
   - {fileID: 1958036798}
   - {fileID: 1017950140}
   - {fileID: 1757254181}

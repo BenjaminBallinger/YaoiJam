@@ -45,7 +45,6 @@ public class DateRoomScript : MonoBehaviour
 
         if(unlocked)
         {
-            image.SetActive(true);
             lockButton.SetActive(false);
             qualityText.gameObject.SetActive(false);
             splashText.gameObject.SetActive(false);
@@ -54,7 +53,6 @@ public class DateRoomScript : MonoBehaviour
         }
         else
         {
-            image.SetActive(false);
             lockButton.SetActive(true);
             qualityText.gameObject.SetActive(false);
             splashText.gameObject.SetActive(false);
