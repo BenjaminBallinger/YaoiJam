@@ -151,7 +151,7 @@ public class DateRoomScript : MonoBehaviour
     */
     private int employeeRoll()
     {
-        int roll = Random.Range(0, 100);
+        int roll = Random.Range(0, 90);
         roll += partner1.GetComponent<EmployeeManager>().getHighestStat();
         roll += partner2.GetComponent<EmployeeManager>().getHighestStat();
         Debug.Log("roll " + roll);

@@ -740,7 +740,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Monster
   id: 0
-  unlockCost: 100
+  unlockCost: 500
   strP: 0
   intP: 0
   moxP: 0
@@ -4139,10 +4139,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Monster
   id: 0
   unlockCost: 5000
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
+  strP: 6
+  intP: 7
+  moxP: 6
+  perP: 7
   roomNumber: 0
   strPKnown: 0
   intPKnown: 0
@@ -4510,7 +4510,7 @@ MonoBehaviour:
   splashText: {fileID: 0}
   partner1: {fileID: 0}
   partner2: {fileID: 0}
-  roomCost: 50
+  roomCost: 100
   employeeStats: 
   MonsterManagerPrefs: 
   quality: 0
@@ -7395,7 +7395,7 @@ MonoBehaviour:
   - {fileID: 1831214873}
   moneyText: {fileID: 1180129866}
   rumorProgress: 0
-  rumorSpeed: 0.35
+  rumorSpeed: 0.2
 --- !u!4 &892029384
 Transform:
   m_ObjectHideFlags: 0
@@ -12356,11 +12356,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Monster
   id: 0
-  unlockCost: 1000000
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
+  unlockCost: 25000
+  strP: 7
+  intP: 6
+  moxP: 8
+  perP: 4
   roomNumber: 0
   strPKnown: 0
   intPKnown: 0
@@ -14447,10 +14447,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Monster
   id: 0
   unlockCost: 10000
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
+  strP: 10
+  intP: 5
+  moxP: 2
+  perP: 5
   roomNumber: 0
   strPKnown: 0
   intPKnown: 0
@@ -18289,11 +18289,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Monster
   id: 0
-  unlockCost: 1
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
+  unlockCost: 100
+  strP: 1
+  intP: 5
+  moxP: 5
+  perP: 8
   roomNumber: 0
   strPKnown: 0
   intPKnown: 0
@@ -18399,7 +18399,7 @@ MonoBehaviour:
   splashText: {fileID: 0}
   partner1: {fileID: 0}
   partner2: {fileID: 0}
-  roomCost: 1500
+  roomCost: 1000
   employeeStats: 
   MonsterManagerPrefs: 
   quality: 0
@@ -20741,11 +20741,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Monster
   id: 0
-  unlockCost: 500
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
+  unlockCost: 2500
+  strP: 5
+  intP: 3
+  moxP: 7
+  perP: 1
   roomNumber: 0
   strPKnown: 0
   intPKnown: 0
