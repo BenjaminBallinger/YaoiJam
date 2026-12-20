@@ -29,7 +29,6 @@ public class EmployeeManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        refreshText();
         originalPos = transform.position;
     }
 
@@ -45,25 +44,10 @@ public class EmployeeManager : MonoBehaviour
 
     public void refreshText()
     {
-        if (strength == 0)
-        {
-            strength = 1;
-        }
-        if (intelligence == 0)
-        {
-            intelligence = 1;
-        }
-        if (moxie == 0)
-        {
-            moxie = 1;
-        }
-        if (perception == 0)
-        {
-            perception = 1;
-        }
         employeeText.text = "S: " + strength + "\r\nI: " + intelligence + "\r\nM: " + moxie + "\r\nP: " + perception;
         PlayerPrefs.SetInt(empNumber + "Strength", strength);
         PlayerPrefs.SetInt(empNumber + "Intelligence", intelligence);
+        Debug.Log(PlayerPrefs.GetInt(empNumber + "Strength") + " " + PlayerPrefs.GetInt(empNumber + "Intelligence"));
         PlayerPrefs.SetInt(empNumber + "Moxie", moxie);
         PlayerPrefs.SetInt(empNumber + "Perception", perception);
     }
@@ -90,6 +74,7 @@ public class EmployeeManager : MonoBehaviour
             int firstNameIndex = PlayerPrefs.GetInt(empNumber + "FirstName");
             int lastNameIndex = PlayerPrefs.GetInt(empNumber + "LastName");
             int imageIndex = PlayerPrefs.GetInt(empNumber + "Image");
+            Debug.Log(PlayerPrefs.GetInt(empNumber + "Strength") + " " + PlayerPrefs.GetInt(empNumber + "Intelligence"));
             strength = PlayerPrefs.GetInt(empNumber + "Strength");
             intelligence = PlayerPrefs.GetInt(empNumber + "Intelligence");
             moxie = PlayerPrefs.GetInt(empNumber + "Moxie");
@@ -113,7 +98,7 @@ public class EmployeeManager : MonoBehaviour
             PlayerPrefs.SetInt(empNumber + "LastName", randomNum2);
             PlayerPrefs.SetInt(empNumber + "Image", randomNum3);
             PlayerPrefs.Save();
-            
+            refreshText();
         }
         this.gameObject.GetComponent<Animator>().runtimeAnimatorController = walking;
         this.gameObject.GetComponent<SpriteRenderer>().sprite = characterImage;

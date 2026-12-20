@@ -39,8 +39,7 @@ public class MonsterManager : MonoBehaviour
         gameStateScript = gameStateObject.GetComponent<GameStateScript>();
         //sprite = gameObject.transform.Find("MonsterSprite").gameObject;
         lockButton = canvas.GetComponent<RectTransform>().Find("LockButton").gameObject;
-        Debug.Log(PlayerPrefs.GetInt("monster"+id) + " " + ("monster"+id));
-        unlocked = PlayerPrefs.GetInt("monster"+id) ==1;
+        unlocked = PlayerPrefs.GetInt("monster"+id) == 1;
 
         if(unlocked)
         {
@@ -49,7 +48,45 @@ public class MonsterManager : MonoBehaviour
             nameText.gameObject.SetActive(true);
             statsText.gameObject.SetActive(true);
             nameText.text = displayName;
-            statsText.text = "S I M P\r\n" + "? ? ? ?";
+
+            strPKnown = PlayerPrefs.GetInt(id+"kStr");
+            intPKnown = PlayerPrefs.GetInt(id+"kInt");
+            moxPKnown = PlayerPrefs.GetInt(id+"kMox");
+            perPKnown = PlayerPrefs.GetInt(id+"kPer");
+            string messageStrength, messageInt, messagePer, messageMox;
+            if (strPKnown == 0)
+            {
+                messageStrength = "?";
+            }
+            else
+            {
+                messageStrength = strPKnown.ToString();
+            }
+            if (intPKnown == 0)
+            {
+                messageInt = "?";
+            }
+            else
+            {
+                messageInt = intPKnown.ToString();
+            }
+            if (moxPKnown == 0)
+            {
+                messageMox = "?";
+            }
+            else
+            {
+                messageMox = moxPKnown.ToString();
+            }
+            if (perPKnown == 0)
+            {
+                messagePer = "?";
+            }
+            else
+            {
+                messagePer = perPKnown.ToString();
+            }
+            statsText.text = "S I M P\r\n" + messageStrength + " " + messageInt + " " + messageMox + " " + messagePer;
         } else
         {
             sprite.SetActive(false);
@@ -229,5 +266,47 @@ public class MonsterManager : MonoBehaviour
             gameStateScript.hasWon = true;
             SceneManager.LoadScene(3);
         }
+    }
+
+    public void refreshText()
+    {
+        PlayerPrefs.SetInt(id+"kStr", strPKnown);
+        PlayerPrefs.SetInt(id+"kInt", intPKnown);
+        PlayerPrefs.SetInt(id+"kMox", moxPKnown);
+        PlayerPrefs.SetInt(id+"kPer", perPKnown);
+        string messageStrength, messageInt, messagePer, messageMox;
+            if (strPKnown == 0)
+            {
+                messageStrength = "?";
+            }
+            else
+            {
+                messageStrength = strPKnown.ToString();
+            }
+            if (intPKnown == 0)
+            {
+                messageInt = "?";
+            }
+            else
+            {
+                messageInt = intPKnown.ToString();
+            }
+            if (moxPKnown == 0)
+            {
+                messageMox = "?";
+            }
+            else
+            {
+                messageMox = moxPKnown.ToString();
+            }
+            if (perPKnown == 0)
+            {
+                messagePer = "?";
+            }
+            else
+            {
+                messagePer = perPKnown.ToString();
+            }
+            statsText.text = "S I M P\r\n" + messageStrength + " " + messageInt + " " + messageMox + " " + messagePer;
     }
 }

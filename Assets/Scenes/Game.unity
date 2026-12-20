@@ -11171,6 +11171,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 500
+  startUnlock: 0
   gameStateScript: {fileID: 892029383}
   employeeManager: {fileID: 1418982920}
 --- !u!114 &1270858281
@@ -13350,6 +13351,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 150
+  startUnlock: 0
   gameStateScript: {fileID: 892029383}
   employeeManager: {fileID: 1543918243}
 --- !u!114 &1452100019
@@ -13672,6 +13674,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 0
+  startUnlock: 1
   gameStateScript: {fileID: 892029383}
   employeeManager: {fileID: 797517516}
 --- !u!114 &1470065996
@@ -16491,6 +16494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnlockEmployeeManager
   unlockCost: 0
+  startUnlock: 1
   gameStateScript: {fileID: 892029383}
   employeeManager: {fileID: 1169751782}
 --- !u!114 &1668482768

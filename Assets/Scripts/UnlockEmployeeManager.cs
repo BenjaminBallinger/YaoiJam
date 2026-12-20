@@ -9,7 +9,7 @@ public class UnlockEmployeeManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if(startUnlock)
+        if(PlayerPrefs.HasKey(employeeManager.empNumber + "FirstName") || startUnlock)
         {
             UnlockNewEmp();
         }

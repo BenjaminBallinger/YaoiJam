@@ -231,6 +231,7 @@ public class DragManager : MonoBehaviour
             messagePer = monster.perPKnown.ToString();
         }
         monsterStats.text = "S  I  M  P\r\n" + messageStrength + "  " + messageInt + "  " + messageMox + "  " + messagePer;
+        currentCollider.gameObject.GetComponent<MonsterManager>().refreshText();
     }
 
     public void CloseMenu()

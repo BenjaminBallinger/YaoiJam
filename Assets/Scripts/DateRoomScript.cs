@@ -45,7 +45,7 @@ public class DateRoomScript : MonoBehaviour
         qualityText = canvas.GetComponent<RectTransform>().Find("QualityLabel").GetComponent<TMP_Text>();
         splashText = canvas.GetComponent<RectTransform>().Find("SplashText").GetComponent<TMP_Text>();
         gameStateScript = gameStateObject.GetComponent<GameStateScript>();
-        unlocked = PlayerPrefs.GetInt("room"+id) == 1;
+        if(!unlocked) unlocked = PlayerPrefs.GetInt("room"+id) == 1;
 
         if(unlocked)
         {
