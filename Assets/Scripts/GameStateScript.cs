@@ -7,6 +7,7 @@ public class GameStateScript : MonoBehaviour
 {
 
     public int money;
+    public bool hasWon;
     public GameObject infoCanvas;
     public GameObject rumorBar;
     public MonsterManager[] monsters;

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class MonsterManager : MonoBehaviour
 {
@@ -17,7 +18,7 @@ public class MonsterManager : MonoBehaviour
     private const int ELDRITCH_COOLDOWN = 30;
     private const int KIY_GRACE_PERIOD = 60;
     private bool eldritchBonusUsed = false;
-    public bool unlocked;
+    public bool unlocked, goodDate;
 
     public int randomBehaviorMin, randomBehaviorMax;
 
@@ -214,6 +215,16 @@ public class MonsterManager : MonoBehaviour
                     StartCoroutine(KIYCooldown());
                 }
                 break;
+        }
+        if(roomScript.quality >= 80 && !gameStateScript.hasWon)
+        {
+            goodDate = true;
+            for(int i = 0; i < gameStateScript.monsters.Length; i++)
+            {
+                if(!gameStateScript.monsters[i].goodDate) return;
+            }
+            gameStateScript.hasWon = true;
+            SceneManager.LoadScene(3);
         }
     }
 }
