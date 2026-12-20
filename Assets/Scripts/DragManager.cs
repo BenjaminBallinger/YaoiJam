@@ -194,8 +194,41 @@ public class DragManager : MonoBehaviour
     }
     public void RefreshMonsterText()
     {
+        string messageStrength, messageInt, messageMox, messagePer;
         MonsterManager monster = currentCollider.gameObject.GetComponent<MonsterManager>();
-        monsterStats.text = "S  I  M  P\r\n" + monster.strPKnown + "  " + monster.intPKnown + "  " + monster.moxPKnown + "  " + monster.perPKnown;
+        if (monster.strPKnown == 0)
+        {
+            messageStrength = "?";
+        }
+        else
+        {
+            messageStrength = monster.strPKnown.ToString();
+        }
+        if (monster.intPKnown == 0)
+        {
+            messageInt = "?";
+        }
+        else
+        {
+            messageInt = monster.intPKnown.ToString();
+        }
+        if (monster.moxPKnown == 0)
+        {
+            messageMox = "?";
+        }
+        else
+        {
+            messageMox = monster.moxPKnown.ToString();
+        }
+        if (monster.perPKnown == 0)
+        {
+            messagePer = "?";
+        }
+        else
+        {
+            messagePer = monster.perPKnown.ToString();
+        }
+        monsterStats.text = "S  I  M  P\r\n" + messageStrength + "  " + messageInt + "  " + messageMox + "  " + messagePer;
     }
 
     public void CloseMenu()
