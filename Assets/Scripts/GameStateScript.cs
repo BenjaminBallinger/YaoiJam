@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class GameStateScript : MonoBehaviour
 {
@@ -41,6 +42,9 @@ public class GameStateScript : MonoBehaviour
 
     public void rumorFull()
     {
-        Debug.Log("Ruh roh");
+        if(rumorProgress >= 100) {
+            PlayerPrefs.DeleteAll();
+            SceneManager.LoadScene(2);
+        }
     }
 }
