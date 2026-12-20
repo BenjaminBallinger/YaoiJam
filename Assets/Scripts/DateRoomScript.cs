@@ -22,6 +22,8 @@ public class DateRoomScript : MonoBehaviour
     public const int NUM_OF_ROLLS = 10;
 
     public int roomCost;
+    public int[] employeeStats;
+    public int[] MonsterManagerPrefs;
 
     public int quality, moneyReward, rumorReward;
     private bool splashing = false;
@@ -192,8 +194,23 @@ public class DateRoomScript : MonoBehaviour
     private int MonsterManagerRoll(GameObject MonsterManager)
     {
         int roll = Random.Range(0, 100);
-        int[] employeeStats = partner1.GetComponent<EmployeeManager>().getStats();
-        int[] MonsterManagerPrefs = partner2.GetComponent<MonsterManager>().getPreferences();
+        if (partner1.GetComponent<EmployeeManager>() != null)
+        {
+             employeeStats = partner1.GetComponent<EmployeeManager>().getStats();
+        }
+        else
+        {
+             MonsterManagerPrefs = partner1.GetComponent<MonsterManager>().getPreferences();
+        }
+        if (partner2.GetComponent<EmployeeManager>() != null)
+        {
+             employeeStats = partner2.GetComponent<EmployeeManager>().getStats();
+        }
+        else
+        {
+             MonsterManagerPrefs = partner2.GetComponent<MonsterManager>().getPreferences();
+        }
+
 
         roll += MonsterManager.GetComponent<MonsterManager>().midRollGimmick();
 
@@ -339,8 +356,23 @@ public class DateRoomScript : MonoBehaviour
         if(partner1 != null && partner2 != null)
         {
             startButton.SetActive(false);
-            partner1.GetComponent<EmployeeManager>().inDate = true;
-            partner2.GetComponent<EmployeeManager>().inDate = true;
+            if (partner1.GetComponent<EmployeeManager>() != null)
+            {
+                partner1.GetComponent<EmployeeManager>().inDate = true;
+            }
+            else
+            {
+                partner1.GetComponent<MonsterManager>().activeDate = true;
+            }
+
+            if (partner2.GetComponent<EmployeeManager>() != null)
+            {
+                partner2.GetComponent<EmployeeManager>().inDate = true;
+            }
+            else
+            {
+                partner2.GetComponent<MonsterManager>().activeDate = true;
+            }
             StartCoroutine(DateRolls());
         }
     }

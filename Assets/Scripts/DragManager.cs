@@ -145,7 +145,11 @@ public class DragManager : MonoBehaviour
                     else
                     {
                         currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<MonsterManager>().originalPos;
-                        lastRoom.clearSlot(currentCollider.gameObject.GetComponent<MonsterManager>().roomNumber);
+                        if (lastRoom != null)
+                        {
+                            lastRoom.clearSlot(currentCollider.gameObject.GetComponent<MonsterManager>().roomNumber);
+                        }
+                        
                         currentCollider.GetComponent<Animator>().SetBool("Talking", false);
                     }
                     currentCollider.GetComponent<SpriteRenderer>().sortingOrder = 3;

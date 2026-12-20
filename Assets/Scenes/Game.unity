@@ -524,6 +524,7 @@ GameObject:
   - component: {fileID: 122794284}
   - component: {fileID: 122794286}
   - component: {fileID: 122794285}
+  - component: {fileID: 122794287}
   m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
@@ -603,7 +604,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!61 &122794285
 BoxCollider2D:
@@ -669,8 +670,11 @@ MonoBehaviour:
   intP: 0
   moxP: 0
   perP: 0
+  roomNumber: 0
+  originalPos: {x: 0, y: 0}
   lockButton: {fileID: 1954535233}
   sprite: {fileID: 122794282}
+  characterImage: {fileID: 0}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -684,6 +688,28 @@ MonoBehaviour:
   statsText: {fileID: 1109682989}
   displayName: Normal Guy
   trueName: John Norman
+--- !u!95 &122794287
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122794282}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d146cc21012cbc441bcb8fc5ef188a1e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &144777289
 GameObject:
   m_ObjectHideFlags: 0
@@ -3662,6 +3688,7 @@ GameObject:
   - component: {fileID: 526751308}
   - component: {fileID: 526751310}
   - component: {fileID: 526751309}
+  - component: {fileID: 526751311}
   m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
@@ -3741,7 +3768,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!114 &526751309
 MonoBehaviour:
@@ -3761,8 +3788,11 @@ MonoBehaviour:
   intP: 0
   moxP: 0
   perP: 0
+  roomNumber: 0
+  originalPos: {x: 0, y: 0}
   lockButton: {fileID: 2107530865}
   sprite: {fileID: 526751306}
+  characterImage: {fileID: 0}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -3822,6 +3852,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.71, y: 2.86}
   m_EdgeRadius: 0
+--- !u!95 &526751311
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526751306}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2a8f50f62df10124eae429f71e18cb3c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &552753723
 GameObject:
   m_ObjectHideFlags: 0
@@ -10672,6 +10724,7 @@ GameObject:
   - component: {fileID: 1398550333}
   - component: {fileID: 1398550335}
   - component: {fileID: 1398550334}
+  - component: {fileID: 1398550336}
   m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
@@ -10751,7 +10804,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!114 &1398550334
 MonoBehaviour:
@@ -10771,8 +10824,11 @@ MonoBehaviour:
   intP: 0
   moxP: 0
   perP: 0
+  roomNumber: 0
+  originalPos: {x: 0, y: 0}
   lockButton: {fileID: 1137923116}
   sprite: {fileID: 1398550331}
+  characterImage: {fileID: 0}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -10832,6 +10888,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 6.63, y: 9.59}
   m_EdgeRadius: 0
+--- !u!95 &1398550336
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398550331}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 005496ae3f3c41e4e8447f883c921f7d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1401250582
 GameObject:
   m_ObjectHideFlags: 0
@@ -12566,6 +12644,7 @@ GameObject:
   - component: {fileID: 1514607689}
   - component: {fileID: 1514607691}
   - component: {fileID: 1514607690}
+  - component: {fileID: 1514607692}
   m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
@@ -12645,7 +12724,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!114 &1514607690
 MonoBehaviour:
@@ -12665,8 +12744,11 @@ MonoBehaviour:
   intP: 0
   moxP: 0
   perP: 0
+  roomNumber: 0
+  originalPos: {x: 0, y: 0}
   lockButton: {fileID: 1506861879}
   sprite: {fileID: 1514607687}
+  characterImage: {fileID: 0}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -12726,6 +12808,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 5.91, y: 9.42}
   m_EdgeRadius: 0
+--- !u!95 &1514607692
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514607687}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ff50915dfff6ebd4a9261780bf5f2233, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1520936353
 GameObject:
   m_ObjectHideFlags: 0
@@ -16200,6 +16304,7 @@ GameObject:
   - component: {fileID: 1829126894}
   - component: {fileID: 1829126896}
   - component: {fileID: 1829126895}
+  - component: {fileID: 1829126897}
   m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
@@ -16279,7 +16384,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!61 &1829126895
 BoxCollider2D:
@@ -16345,8 +16450,11 @@ MonoBehaviour:
   intP: 0
   moxP: 0
   perP: 0
+  roomNumber: 0
+  originalPos: {x: 0, y: 0}
   lockButton: {fileID: 521358288}
   sprite: {fileID: 1829126892}
+  characterImage: {fileID: 0}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -16360,6 +16468,28 @@ MonoBehaviour:
   statsText: {fileID: 1907169750}
   displayName: Eldritch Guy
   trueName: Cthulu
+--- !u!95 &1829126897
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1829126892}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ad032a469e14169469decb2a8a894d7e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1831214871
 GameObject:
   m_ObjectHideFlags: 0
@@ -18187,6 +18317,7 @@ GameObject:
   - component: {fileID: 2090842549}
   - component: {fileID: 2090842551}
   - component: {fileID: 2090842550}
+  - component: {fileID: 2090842552}
   m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
@@ -18266,7 +18397,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!114 &2090842550
 MonoBehaviour:
@@ -18286,8 +18417,11 @@ MonoBehaviour:
   intP: 0
   moxP: 0
   perP: 0
+  roomNumber: 0
+  originalPos: {x: 0, y: 0}
   lockButton: {fileID: 1717215805}
   sprite: {fileID: 2090842547}
+  characterImage: {fileID: 0}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -18347,6 +18481,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4.55, y: 8.72}
   m_EdgeRadius: 0
+--- !u!95 &2090842552
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090842547}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a24dfe1db92243848ba55f9719846e41, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2107530865
 GameObject:
   m_ObjectHideFlags: 0
