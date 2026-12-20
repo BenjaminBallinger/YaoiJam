@@ -7,7 +7,7 @@ using TMPro;
 public class MonsterManager : MonoBehaviour
 {
 
-    public int id, unlockCost, strP, intP, moxP, perP, roomNumber;
+    public int id, unlockCost, strP, intP, moxP, perP, roomNumber, strPKnown, intPKnown, moxPKnown, perPKnown;
     public Vector2 originalPos;
 
     public GameObject lockButton, sprite;

@@ -8,8 +8,9 @@ using static UnityEditor.PlayerSettings;
 
 public class DragManager : MonoBehaviour
 {
-    public GameObject characterInfo, characterInfoUI;
-    public GameObject characterImage;
+    
+    public GameObject characterInfo, characterInfoUI, monsterInfo, monsterInfoUI;
+    public GameObject characterImage, monsterImage;
     public DateRoomScript lastRoom;
     public TextMeshProUGUI empName;
     public TextMeshProUGUI stats;
@@ -18,6 +19,8 @@ public class DragManager : MonoBehaviour
     public Collider2D detectedDollider, currentCollider;
     public GameStateScript gameStateScript;
     public AudioSource click;
+    public TextMeshProUGUI monsterName, monsterStats;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -127,11 +130,16 @@ public class DragManager : MonoBehaviour
                 {
                     if (Mathf.Abs(currentCollider.gameObject.GetComponent<MonsterManager>().originalPos.x - currentCollider.gameObject.transform.position.x) < 0.5f && Mathf.Abs(currentCollider.gameObject.GetComponent<MonsterManager>().originalPos.y - currentCollider.gameObject.transform.position.y) < 0.5f)
                     {
-                        characterInfo.SetActive(true);
-                        characterInfoUI.SetActive(true);
-                        //characterImage.GetComponent<SpriteRenderer>().sprite = currentCollider.gameObject.GetComponent<MonsterManager>().characterImage;
-                        empName.text = currentCollider.gameObject.GetComponent<MonsterManager>().nameText.text;
-                        RefreshText();
+                        MonsterManager monster = currentCollider.gameObject.GetComponent<MonsterManager>();
+                        currentCollider.GetComponent<Animator>().SetBool("Walking", false);
+                        monsterInfo.SetActive(true);
+                        monsterInfoUI.SetActive(true);
+
+                        monsterName.text = monster.displayName;
+                        monsterImage.GetComponent<SpriteRenderer>().sprite = monster.characterImage;
+
+                        RefreshMonsterText();
+
                     }
                     if (detectedDollider != null)
                     {
@@ -181,12 +189,21 @@ public class DragManager : MonoBehaviour
                 
         }
     }
+    public void RefreshMonsterText()
+    {
+        MonsterManager monster = currentCollider.gameObject.GetComponent<MonsterManager>();
+        monsterStats.text = "S  I  M  P\r\n" + monster.strPKnown + "  " + monster.intPKnown + "  " + monster.moxPKnown + "  " + monster.perPKnown;
+    }
+
     public void CloseMenu()
     {
         characterInfo.SetActive(false);
         characterInfoUI.SetActive(false);
+        monsterInfo.SetActive(false);
+        monsterInfoUI.SetActive(false);
+
     }
-    
+
     //In all these comments, then math of how fast the money goes up needs to be better
 
     public void IncreaseStrength()
@@ -242,6 +259,54 @@ public class DragManager : MonoBehaviour
         }
         
     }
+    public void UnlockStrength()
+    {
+        if (gameStateScript.money >= 100)
+        {
+            gameStateScript.money -= 100;
+            MonsterManager monster = currentCollider.gameObject.GetComponent<MonsterManager>();
+            monster.strPKnown = monster.strP;
+            RefreshMonsterText();
+        }
+        
+    }
+
+    public void UnlockIntelligence()
+    {
+        if (gameStateScript.money >= 100)
+        {
+            gameStateScript.money -= 100;
+            MonsterManager monster = currentCollider.gameObject.GetComponent<MonsterManager>();
+            monster.intPKnown = monster.intP;
+            RefreshMonsterText();
+        }
+        
+    }
+
+    public void UnlockMoxie()
+    {
+        if (gameStateScript.money >= 100)
+        {
+            gameStateScript.money -= 100;
+            MonsterManager monster = currentCollider.gameObject.GetComponent<MonsterManager>();
+            monster.moxPKnown = monster.moxP;
+            RefreshMonsterText();
+        }
+        
+    }
+
+    public void UnlockPerception()
+    {
+        if (gameStateScript.money >= 100)
+        {
+            gameStateScript.money -= 100;
+            MonsterManager monster = currentCollider.gameObject.GetComponent<MonsterManager>();
+            monster.perPKnown = monster.perP;
+            RefreshMonsterText();
+        }
+        
+    }
+
     public void RefreshText()
     {
         stats.text = "S  I  M  P\r\n" + currentCollider.gameObject.GetComponent<EmployeeManager>().strength + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().intelligence + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().moxie + "  " + currentCollider.gameObject.GetComponent<EmployeeManager>().perception;
