@@ -120,7 +120,7 @@ public class DateRoomScript : MonoBehaviour
         }
         else if((partner1.GetComponent<MonsterManager>() != null) && (partner2.GetComponent<EmployeeManager>() != null))
         {
-            partner1.GetComponent<MonsterManager>().preDateGimmick(partner2);
+            partner1.GetComponent<MonsterManager>().preDateGimmick(partner1);
             partner1.GetComponent<MonsterManager>().activeDate = true;
             for(int i = 0; i < NUM_OF_ROLLS; i++)
             {
@@ -130,7 +130,7 @@ public class DateRoomScript : MonoBehaviour
                 yield return new WaitForSeconds(2.5f);
                 qualityText.text = quality.ToString() + "%";
             }
-            partner2.GetComponent<MonsterManager>().postDateGimmick(partner2);
+            partner1.GetComponent<MonsterManager>().postDateGimmick(partner1);
             unlockFinishButton();
         }
         activeDate = false;
@@ -386,11 +386,12 @@ public class DateRoomScript : MonoBehaviour
                 if(partner1.GetComponent<EmployeeManager>() != null)
                 {
                     partner1.GetComponent<EmployeeManager>().returnToSlot();
+                    partner1.GetComponent<EmployeeManager>().inDate = false;
                 } else if(partner1.GetComponent<MonsterManager>() != null)
                 {
                     partner1.GetComponent<MonsterManager>().returnToSlot();
+                    partner1.GetComponent<MonsterManager>().activeDate = false;
                 }
-                partner1.GetComponent<EmployeeManager>().inDate = false;
                 partner1.GetComponent<Animator>().SetBool("Kissing", false);
                 partner1.GetComponent<Animator>().SetBool("Scared", false);
                 partner1.GetComponent<Animator>().SetBool("Talking", false);
@@ -402,11 +403,12 @@ public class DateRoomScript : MonoBehaviour
                 if(partner2.GetComponent<EmployeeManager>() != null)
                 {
                     partner2.GetComponent<EmployeeManager>().returnToSlot();
+                    partner2.GetComponent<EmployeeManager>().inDate = false;
                 } else if(partner2.GetComponent<MonsterManager>() != null)
                 {
                     partner2.GetComponent<MonsterManager>().returnToSlot();
+                    partner2.GetComponent<MonsterManager>().activeDate = false;
                 }
-                partner2.GetComponent<EmployeeManager>().inDate = false;
                 partner2.GetComponent<Animator>().SetBool("Kissing", false);
                 partner2.GetComponent<Animator>().SetBool("Scared", false);
                 partner2.GetComponent<Animator>().SetBool("Talking", false);
