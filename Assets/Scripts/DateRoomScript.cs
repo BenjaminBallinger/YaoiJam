@@ -353,7 +353,7 @@ public class DateRoomScript : MonoBehaviour
                 partner1 = null;
                 //return partner to their normal place
             }
-            else {
+            else if(slot == 2){
                 startButton.SetActive(false);
                 if(partner2.GetComponent<EmployeeManager>() != null)
                 {
