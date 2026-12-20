@@ -263,12 +263,18 @@ public class DateRoomScript : MonoBehaviour
     {
         if (partner1 == null)
         {
-            if(partner2 == null || partner2.GetComponent<EmployeeManager>() != null || partner.GetComponent<EmployeeManager>() != null)
+            if(partner2 == null || (partner2 != null && partner2.GetComponent<EmployeeManager>() != null) || partner.GetComponent<EmployeeManager>() != null)
             {
                 partner1 = partner;
                 partner1.transform.position = new Vector2 (partner1.transform.position.x-1, partner1.transform.position.y);
-                partner1.GetComponent<EmployeeManager>().inRoom = true;
-                partner1.GetComponent<EmployeeManager>().roomNumber = 1;
+                if(partner1.GetComponent<EmployeeManager>() != null) {
+                    partner1.GetComponent<EmployeeManager>().inRoom = true;
+                    partner1.GetComponent<EmployeeManager>().roomNumber = 1;
+                } else if(partner1.GetComponent<MonsterManager>() != null)
+                {
+                    partner1.GetComponent<MonsterManager>().activeDate = true;
+                    partner1.GetComponent<MonsterManager>().roomNumber = 1;
+                }
                 occupied = true;
                 if(partner2 != null) startButton.SetActive(true);
                 if(partner.GetComponent<MonsterManager>() != null)
@@ -285,8 +291,14 @@ public class DateRoomScript : MonoBehaviour
             {
                 partner2 = partner;
                 partner2.transform.position = new Vector2(partner2.transform.position.x +1, partner2.transform.position.y);
-                partner1.GetComponent<EmployeeManager>().inRoom = true;
-                partner1.GetComponent<EmployeeManager>().roomNumber = 2;
+                if(partner2.GetComponent<EmployeeManager>() != null) {
+                    partner2.GetComponent<EmployeeManager>().inRoom = true;
+                    partner2.GetComponent<EmployeeManager>().roomNumber = 1;
+                } else if(partner2.GetComponent<MonsterManager>() != null)
+                {
+                    partner2.GetComponent<MonsterManager>().activeDate = true;
+                    partner2.GetComponent<MonsterManager>().roomNumber = 1;
+                }
                 partner2.GetComponent<SpriteRenderer>().flipX = true;
                 occupied = true;
                 startButton.SetActive(true);
