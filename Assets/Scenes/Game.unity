@@ -522,7 +522,9 @@ GameObject:
   m_Component:
   - component: {fileID: 122794283}
   - component: {fileID: 122794284}
-  m_Layer: 0
+  - component: {fileID: 122794286}
+  - component: {fileID: 122794285}
+  m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -603,6 +605,85 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!61 &122794285
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122794282}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 4.18, y: 8.85}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 4.18, y: 8.85}
+  m_EdgeRadius: 0
+--- !u!114 &122794286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122794282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Monster
+  id: 0
+  unlockCost: 100
+  strP: 0
+  intP: 0
+  moxP: 0
+  perP: 0
+  lockButton: {fileID: 1954535233}
+  sprite: {fileID: 122794282}
+  datedRecently: 0
+  activeDate: 0
+  unlocked: 0
+  randomBehaviorMin: 0
+  randomBehaviorMax: 0
+  roomScript: {fileID: 0}
+  gameStateObject: {fileID: 892029382}
+  canvas: {fileID: 2081180696}
+  lockText: {fileID: 952209916}
+  nameText: {fileID: 1215711908}
+  statsText: {fileID: 1109682989}
+  displayName: Normal Guy
+  trueName: John Norman
 --- !u!1 &144777289
 GameObject:
   m_ObjectHideFlags: 0
@@ -3137,9 +3218,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 493499153}
-  - component: {fileID: 493499156}
-  - component: {fileID: 493499155}
-  - component: {fileID: 493499154}
   m_Layer: 0
   m_Name: Snake
   m_TagString: Untagged
@@ -3165,110 +3243,6 @@ Transform:
   - {fileID: 728002523}
   m_Father: {fileID: 66898815}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &493499154
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 493499152}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
-  unlockCost: 500
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
-  datedRecently: 0
-  activeDate: 0
-  unlocked: 0
-  randomBehaviorMin: 0
-  randomBehaviorMax: 0
-  roomScript: {fileID: 0}
-  gameStateObject: {fileID: 892029382}
-  canvas: {fileID: 781330359}
-  lockText: {fileID: 1664372619}
-  nameText: {fileID: 1872459209}
-  statsText: {fileID: 1850215316}
-  displayName: Snake Guy
-  trueName: Yig
---- !u!50 &493499155
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 493499152}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!61 &493499156
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 493499152}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.22, y: 5.02}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 4.22, y: 5.02}
-  m_EdgeRadius: 0
 --- !u!1 &501589957
 GameObject:
   m_ObjectHideFlags: 0
@@ -3626,7 +3600,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2130136777}
+      - m_Target: {fileID: 1829126896}
         m_TargetAssemblyTypeName: MonsterManager, Assembly-CSharp
         m_MethodName: UnlockMonster
         m_Mode: 1
@@ -3686,7 +3660,9 @@ GameObject:
   m_Component:
   - component: {fileID: 526751307}
   - component: {fileID: 526751308}
-  m_Layer: 0
+  - component: {fileID: 526751310}
+  - component: {fileID: 526751309}
+  m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3767,6 +3743,85 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &526751309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526751306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Monster
+  id: 0
+  unlockCost: 5000
+  strP: 0
+  intP: 0
+  moxP: 0
+  perP: 0
+  lockButton: {fileID: 2107530865}
+  sprite: {fileID: 526751306}
+  datedRecently: 0
+  activeDate: 0
+  unlocked: 0
+  randomBehaviorMin: 0
+  randomBehaviorMax: 0
+  roomScript: {fileID: 0}
+  gameStateObject: {fileID: 892029382}
+  canvas: {fileID: 1616899430}
+  lockText: {fileID: 1588237595}
+  nameText: {fileID: 1792520059}
+  statsText: {fileID: 1496557009}
+  displayName: Variety
+  trueName: Variety
+--- !u!61 &526751310
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526751306}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 2.71, y: 2.86}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 2.71, y: 2.86}
+  m_EdgeRadius: 0
 --- !u!1 &552753723
 GameObject:
   m_ObjectHideFlags: 0
@@ -8637,9 +8692,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1135351675}
-  - component: {fileID: 1135351678}
-  - component: {fileID: 1135351677}
-  - component: {fileID: 1135351676}
   m_Layer: 0
   m_Name: Werewolf
   m_TagString: Untagged
@@ -8665,110 +8717,6 @@ Transform:
   - {fileID: 835068521}
   m_Father: {fileID: 66898815}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1135351676
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1135351674}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
-  unlockCost: 10000
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
-  datedRecently: 0
-  activeDate: 0
-  unlocked: 0
-  randomBehaviorMin: 0
-  randomBehaviorMax: 0
-  roomScript: {fileID: 0}
-  gameStateObject: {fileID: 892029382}
-  canvas: {fileID: 490440371}
-  lockText: {fileID: 956556192}
-  nameText: {fileID: 990023005}
-  statsText: {fileID: 1501908744}
-  displayName: Werewolf
-  trueName: Jacob
---- !u!50 &1135351677
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1135351674}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!61 &1135351678
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1135351674}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.22, y: 5.02}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 4.22, y: 5.02}
-  m_EdgeRadius: 0
 --- !u!1 &1137923116
 GameObject:
   m_ObjectHideFlags: 0
@@ -8852,7 +8800,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1456921791}
+      - m_Target: {fileID: 1398550334}
         m_TargetAssemblyTypeName: MonsterManager, Assembly-CSharp
         m_MethodName: UnlockMonster
         m_Mode: 1
@@ -10722,7 +10670,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1398550332}
   - component: {fileID: 1398550333}
-  m_Layer: 0
+  - component: {fileID: 1398550335}
+  - component: {fileID: 1398550334}
+  m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10803,6 +10753,85 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1398550334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398550331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Monster
+  id: 0
+  unlockCost: 1000000
+  strP: 0
+  intP: 0
+  moxP: 0
+  perP: 0
+  lockButton: {fileID: 1137923116}
+  sprite: {fileID: 1398550331}
+  datedRecently: 0
+  activeDate: 0
+  unlocked: 0
+  randomBehaviorMin: 0
+  randomBehaviorMax: 0
+  roomScript: {fileID: 0}
+  gameStateObject: {fileID: 892029382}
+  canvas: {fileID: 259885900}
+  lockText: {fileID: 300288082}
+  nameText: {fileID: 779657822}
+  statsText: {fileID: 485450509}
+  displayName: Amber Figure
+  trueName: King In Yellow
+--- !u!61 &1398550335
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398550331}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 6.63, y: 9.59}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 6.63, y: 9.59}
+  m_EdgeRadius: 0
 --- !u!1 &1401250582
 GameObject:
   m_ObjectHideFlags: 0
@@ -11801,9 +11830,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1456921790}
-  - component: {fileID: 1456921793}
-  - component: {fileID: 1456921792}
-  - component: {fileID: 1456921791}
   m_Layer: 0
   m_Name: KingInYellow
   m_TagString: Untagged
@@ -11829,110 +11855,6 @@ Transform:
   - {fileID: 1619520647}
   m_Father: {fileID: 66898815}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1456921791
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1456921789}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
-  unlockCost: 1000000
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
-  datedRecently: 0
-  activeDate: 0
-  unlocked: 0
-  randomBehaviorMin: 0
-  randomBehaviorMax: 0
-  roomScript: {fileID: 0}
-  gameStateObject: {fileID: 892029382}
-  canvas: {fileID: 259885900}
-  lockText: {fileID: 300288082}
-  nameText: {fileID: 779657822}
-  statsText: {fileID: 485450509}
-  displayName: Amber Figure
-  trueName: King In Yellow
---- !u!50 &1456921792
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1456921789}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!61 &1456921793
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1456921789}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.22, y: 5.02}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 4.22, y: 5.02}
-  m_EdgeRadius: 0
 --- !u!1 &1467223895
 GameObject:
   m_ObjectHideFlags: 0
@@ -12582,7 +12504,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1135351676}
+      - m_Target: {fileID: 1514607690}
         m_TargetAssemblyTypeName: MonsterManager, Assembly-CSharp
         m_MethodName: UnlockMonster
         m_Mode: 1
@@ -12642,7 +12564,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1514607688}
   - component: {fileID: 1514607689}
-  m_Layer: 0
+  - component: {fileID: 1514607691}
+  - component: {fileID: 1514607690}
+  m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12723,6 +12647,85 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1514607690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514607687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Monster
+  id: 0
+  unlockCost: 10000
+  strP: 0
+  intP: 0
+  moxP: 0
+  perP: 0
+  lockButton: {fileID: 1506861879}
+  sprite: {fileID: 1514607687}
+  datedRecently: 0
+  activeDate: 0
+  unlocked: 0
+  randomBehaviorMin: 0
+  randomBehaviorMax: 0
+  roomScript: {fileID: 0}
+  gameStateObject: {fileID: 892029382}
+  canvas: {fileID: 490440371}
+  lockText: {fileID: 956556192}
+  nameText: {fileID: 990023005}
+  statsText: {fileID: 1501908744}
+  displayName: Werewolf
+  trueName: Jacob
+--- !u!61 &1514607691
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514607687}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 5.91, y: 9.42}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 5.91, y: 9.42}
+  m_EdgeRadius: 0
 --- !u!1 &1520936353
 GameObject:
   m_ObjectHideFlags: 0
@@ -14982,7 +14985,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 493499154}
+      - m_Target: {fileID: 2090842550}
         m_TargetAssemblyTypeName: MonsterManager, Assembly-CSharp
         m_MethodName: UnlockMonster
         m_Mode: 1
@@ -16195,7 +16198,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1829126893}
   - component: {fileID: 1829126894}
-  m_Layer: 0
+  - component: {fileID: 1829126896}
+  - component: {fileID: 1829126895}
+  m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16276,6 +16281,85 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!61 &1829126895
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1829126892}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 4.33, y: 8.96}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 4.33, y: 8.96}
+  m_EdgeRadius: 0
+--- !u!114 &1829126896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1829126892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Monster
+  id: 0
+  unlockCost: 1
+  strP: 0
+  intP: 0
+  moxP: 0
+  perP: 0
+  lockButton: {fileID: 521358288}
+  sprite: {fileID: 1829126892}
+  datedRecently: 0
+  activeDate: 0
+  unlocked: 0
+  randomBehaviorMin: 0
+  randomBehaviorMax: 0
+  roomScript: {fileID: 0}
+  gameStateObject: {fileID: 892029382}
+  canvas: {fileID: 2067777469}
+  lockText: {fileID: 1937035176}
+  nameText: {fileID: 778253359}
+  statsText: {fileID: 1907169750}
+  displayName: Eldritch Guy
+  trueName: Cthulu
 --- !u!1 &1831214871
 GameObject:
   m_ObjectHideFlags: 0
@@ -16818,9 +16902,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1866291913}
-  - component: {fileID: 1866291916}
-  - component: {fileID: 1866291915}
-  - component: {fileID: 1866291914}
   m_Layer: 0
   m_Name: Variety
   m_TagString: Untagged
@@ -16846,110 +16927,6 @@ Transform:
   - {fileID: 807572864}
   m_Father: {fileID: 66898815}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1866291914
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1866291912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
-  unlockCost: 5000
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
-  datedRecently: 0
-  activeDate: 0
-  unlocked: 0
-  randomBehaviorMin: 0
-  randomBehaviorMax: 0
-  roomScript: {fileID: 0}
-  gameStateObject: {fileID: 892029382}
-  canvas: {fileID: 1616899430}
-  lockText: {fileID: 1588237595}
-  nameText: {fileID: 1792520059}
-  statsText: {fileID: 1496557009}
-  displayName: Variety
-  trueName: Variety
---- !u!50 &1866291915
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1866291912}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!61 &1866291916
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1866291912}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.22, y: 5.02}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 4.22, y: 5.02}
-  m_EdgeRadius: 0
 --- !u!1 &1872459208
 GameObject:
   m_ObjectHideFlags: 0
@@ -17724,7 +17701,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1984125195}
+      - m_Target: {fileID: 122794286}
         m_TargetAssemblyTypeName: MonsterManager, Assembly-CSharp
         m_MethodName: UnlockMonster
         m_Mode: 1
@@ -17874,9 +17851,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1984125194}
-  - component: {fileID: 1984125197}
-  - component: {fileID: 1984125196}
-  - component: {fileID: 1984125195}
   m_Layer: 0
   m_Name: Normal
   m_TagString: Untagged
@@ -17902,110 +17876,6 @@ Transform:
   - {fileID: 860927934}
   m_Father: {fileID: 66898815}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1984125195
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1984125193}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
-  unlockCost: 100
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
-  datedRecently: 0
-  activeDate: 0
-  unlocked: 0
-  randomBehaviorMin: 0
-  randomBehaviorMax: 0
-  roomScript: {fileID: 0}
-  gameStateObject: {fileID: 892029382}
-  canvas: {fileID: 2081180696}
-  lockText: {fileID: 952209916}
-  nameText: {fileID: 1215711908}
-  statsText: {fileID: 1109682989}
-  displayName: Normal Guy
-  trueName: John Norman
---- !u!50 &1984125196
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1984125193}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!61 &1984125197
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1984125193}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.22, y: 5.02}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 4.22, y: 5.02}
-  m_EdgeRadius: 0
 --- !u!1 &1997287846
 GameObject:
   m_ObjectHideFlags: 0
@@ -18315,7 +18185,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2090842548}
   - component: {fileID: 2090842549}
-  m_Layer: 0
+  - component: {fileID: 2090842551}
+  - component: {fileID: 2090842550}
+  m_Layer: 6
   m_Name: MonsterSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18396,6 +18268,85 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2090842550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090842547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Monster
+  id: 0
+  unlockCost: 500
+  strP: 0
+  intP: 0
+  moxP: 0
+  perP: 0
+  lockButton: {fileID: 1717215805}
+  sprite: {fileID: 2090842547}
+  datedRecently: 0
+  activeDate: 0
+  unlocked: 0
+  randomBehaviorMin: 0
+  randomBehaviorMax: 0
+  roomScript: {fileID: 0}
+  gameStateObject: {fileID: 892029382}
+  canvas: {fileID: 781330359}
+  lockText: {fileID: 1664372619}
+  nameText: {fileID: 1872459209}
+  statsText: {fileID: 1850215316}
+  displayName: Snake Guy
+  trueName: Yig
+--- !u!61 &2090842551
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090842547}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 4.55, y: 8.72}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 4.55, y: 8.72}
+  m_EdgeRadius: 0
 --- !u!1 &2107530865
 GameObject:
   m_ObjectHideFlags: 0
@@ -18479,7 +18430,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1866291914}
+      - m_Target: {fileID: 526751309}
         m_TargetAssemblyTypeName: MonsterManager, Assembly-CSharp
         m_MethodName: UnlockMonster
         m_Mode: 1
@@ -18709,9 +18660,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2130136776}
-  - component: {fileID: 2130136779}
-  - component: {fileID: 2130136778}
-  - component: {fileID: 2130136777}
   m_Layer: 0
   m_Name: Edritch
   m_TagString: Untagged
@@ -18737,110 +18685,6 @@ Transform:
   - {fileID: 400503271}
   m_Father: {fileID: 66898815}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2130136777
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2130136775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2bb28548a52d78243a9f18e872474b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Monster
-  id: 0
-  unlockCost: 1
-  strP: 0
-  intP: 0
-  moxP: 0
-  perP: 0
-  datedRecently: 0
-  activeDate: 0
-  unlocked: 0
-  randomBehaviorMin: 0
-  randomBehaviorMax: 0
-  roomScript: {fileID: 0}
-  gameStateObject: {fileID: 892029382}
-  canvas: {fileID: 2067777469}
-  lockText: {fileID: 1937035176}
-  nameText: {fileID: 778253359}
-  statsText: {fileID: 1907169750}
-  displayName: Eldritch Guy
-  trueName: Cthulu
---- !u!50 &2130136778
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2130136775}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!61 &2130136779
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2130136775}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.22, y: 5.02}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 4.22, y: 5.02}
-  m_EdgeRadius: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
