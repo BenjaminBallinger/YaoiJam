@@ -678,7 +678,7 @@ MonoBehaviour:
   originalPos: {x: 0, y: 0}
   lockButton: {fileID: 1954535233}
   sprite: {fileID: 122794282}
-  characterImage: {fileID: 0}
+  characterImage: {fileID: 21300000, guid: a946bfc128479df42a03b8f30d1cec13, type: 3}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -3939,7 +3939,7 @@ MonoBehaviour:
   originalPos: {x: 0, y: 0}
   lockButton: {fileID: 2107530865}
   sprite: {fileID: 526751306}
-  characterImage: {fileID: 0}
+  characterImage: {fileID: 21300000, guid: c99a1a9461196104492b6aec3ba62778, type: 3}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -11491,7 +11491,7 @@ MonoBehaviour:
   originalPos: {x: 0, y: 0}
   lockButton: {fileID: 1137923116}
   sprite: {fileID: 1398550331}
-  characterImage: {fileID: 0}
+  characterImage: {fileID: 21300000, guid: 0a8b3e8df80b4a344bcbb200982a0a74, type: 3}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -13581,7 +13581,7 @@ MonoBehaviour:
   originalPos: {x: 0, y: 0}
   lockButton: {fileID: 1506861879}
   sprite: {fileID: 1514607687}
-  characterImage: {fileID: 0}
+  characterImage: {fileID: 21300000, guid: a83bea8be57582c448e750625d587c8a, type: 3}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -17424,7 +17424,7 @@ MonoBehaviour:
   originalPos: {x: 0, y: 0}
   lockButton: {fileID: 521358288}
   sprite: {fileID: 1829126892}
-  characterImage: {fileID: 0}
+  characterImage: {fileID: 21300000, guid: dd97fdfe9e9123d40b617168d3344bf7, type: 3}
   datedRecently: 0
   activeDate: 0
   unlocked: 0
@@ -19699,7 +19699,7 @@ MonoBehaviour:
   originalPos: {x: 0, y: 0}
   lockButton: {fileID: 1717215805}
   sprite: {fileID: 2090842547}
-  characterImage: {fileID: 0}
+  characterImage: {fileID: 21300000, guid: b61a01157551921488059bc4c96920c4, type: 3}
   datedRecently: 0
   activeDate: 0
   unlocked: 0

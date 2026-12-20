@@ -102,9 +102,10 @@ public class DragManager : MonoBehaviour
                 if(currentCollider.gameObject.GetComponent<EmployeeManager>() != null) {
                     if (Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.x - currentCollider.gameObject.transform.position.x) < 0.5f && Mathf.Abs(currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos.y - currentCollider.gameObject.transform.position.y) < 0.5f)
                     {
+                        CloseMenu();
                         characterInfo.SetActive(true);
                         characterInfoUI.SetActive(true);
-                        //characterImage.GetComponent<SpriteRenderer>().sprite = currentCollider.gameObject.GetComponent<EmployeeManager>().characterImage;
+                        characterImage.GetComponent<SpriteRenderer>().sprite = currentCollider.gameObject.GetComponent<EmployeeManager>().characterImage;
                         empName.text = currentCollider.gameObject.GetComponent<EmployeeManager>().employeeName.text;
                         RefreshText();
                     }
@@ -120,7 +121,11 @@ public class DragManager : MonoBehaviour
                     else
                     {
                         currentCollider.gameObject.transform.position = currentCollider.gameObject.GetComponent<EmployeeManager>().originalPos;
-                        lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
+                        if (lastRoom != null)
+                        {
+                            lastRoom.clearSlot(currentCollider.gameObject.GetComponent<EmployeeManager>().roomNumber);
+                        }
+                        
                         currentCollider.GetComponent<Animator>().SetBool("Talking", false);
                     }
                     currentCollider.GetComponent<SpriteRenderer>().sortingOrder = 3;
@@ -131,13 +136,11 @@ public class DragManager : MonoBehaviour
                     if (Mathf.Abs(currentCollider.gameObject.GetComponent<MonsterManager>().originalPos.x - currentCollider.gameObject.transform.position.x) < 0.5f && Mathf.Abs(currentCollider.gameObject.GetComponent<MonsterManager>().originalPos.y - currentCollider.gameObject.transform.position.y) < 0.5f)
                     {
                         CloseMenu();
-                        MonsterManager monster = currentCollider.gameObject.GetComponent<MonsterManager>();
                         currentCollider.GetComponent<Animator>().SetBool("Walking", false);
                         monsterInfo.SetActive(true);
                         monsterInfoUI.SetActive(true);
-                        monsterName.text = monster.displayName;
-                        monsterImage.GetComponent<SpriteRenderer>().sprite = monster.characterImage;
-
+                        monsterName.text = currentCollider.gameObject.GetComponent<MonsterManager>().displayName;
+                        monsterImage.GetComponent<SpriteRenderer>().sprite = currentCollider.gameObject.GetComponent<MonsterManager>().characterImage;
                         RefreshMonsterText();
 
                     }

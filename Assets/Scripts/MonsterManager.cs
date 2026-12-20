@@ -67,6 +67,7 @@ public class MonsterManager : MonoBehaviour
     {
         if(gameStateScript.money >= unlockCost)
         {
+            gameStateScript.money -= unlockCost;
             unlocked = true;
             sprite.SetActive(true);
             lockButton.SetActive(false);
