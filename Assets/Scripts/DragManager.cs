@@ -130,11 +130,11 @@ public class DragManager : MonoBehaviour
                 {
                     if (Mathf.Abs(currentCollider.gameObject.GetComponent<MonsterManager>().originalPos.x - currentCollider.gameObject.transform.position.x) < 0.5f && Mathf.Abs(currentCollider.gameObject.GetComponent<MonsterManager>().originalPos.y - currentCollider.gameObject.transform.position.y) < 0.5f)
                     {
+                        CloseMenu();
                         MonsterManager monster = currentCollider.gameObject.GetComponent<MonsterManager>();
                         currentCollider.GetComponent<Animator>().SetBool("Walking", false);
                         monsterInfo.SetActive(true);
                         monsterInfoUI.SetActive(true);
-
                         monsterName.text = monster.displayName;
                         monsterImage.GetComponent<SpriteRenderer>().sprite = monster.characterImage;
 
