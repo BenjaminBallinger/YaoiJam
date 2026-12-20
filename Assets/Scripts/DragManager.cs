@@ -54,10 +54,15 @@ public class DragManager : MonoBehaviour
         }
         if (detectedDollider != null)
         {
-            if (detectedDollider.gameObject.GetComponent<EmployeeManager>().inDate == true)
+            if (detectedDollider.gameObject.GetComponent<EmployeeManager>() != null)
             {
-                return;
+                if (detectedDollider.gameObject.GetComponent<EmployeeManager>().inDate == true)
+                {
+                    return;
+                }
             }
+
+            
             mousePos = Input.mousePosition;
             pos = Camera.main.ScreenToWorldPoint(mousePos);
             detectedDollider.gameObject.transform.position = pos;

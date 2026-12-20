@@ -23,7 +23,7 @@ public class EmployeeManager : MonoBehaviour
     };
     public List<string> lastNames = new List<string>()
     {
-        "Jammin", "Mars", "Gurt", "Ballinger", "Burgess", "Barko", "Thornwood", "Doe", "Bobaguard", "Ilikemenderman", "Keeper", "Fellow", "Fenrir"
+        "Jammin", "Mars", "Gurt", "Ballinger", "Burgess", "Barko", "Thornwood", "Doe", "Bobaguard", "Ilikemenderman", "Keeper", "Fellow", "Fenrir", "Afton"
     };
     public List<Sprite> charcterImages = new List<Sprite>();
     public List<Sprite> charcterKisses = new List<Sprite>();

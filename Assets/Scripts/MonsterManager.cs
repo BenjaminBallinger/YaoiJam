@@ -10,7 +10,7 @@ public class MonsterManager : MonoBehaviour
     public int id, unlockCost, strP, intP, moxP, perP;
     private Vector2 originalPos;
 
-    private GameObject lockButton, sprite;
+    public GameObject lockButton, sprite;
     public bool datedRecently = false, activeDate = false;
 
     private const int ELDRITCH_COOLDOWN = 30;
@@ -35,7 +35,7 @@ public class MonsterManager : MonoBehaviour
     {
         originalPos = transform.position;
         gameStateScript = gameStateObject.GetComponent<GameStateScript>();
-        sprite = gameObject.transform.Find("MonsterSprite").gameObject;
+        //sprite = gameObject.transform.Find("MonsterSprite").gameObject;
         lockButton = canvas.GetComponent<RectTransform>().Find("LockButton").gameObject;
 
         if(unlocked)
