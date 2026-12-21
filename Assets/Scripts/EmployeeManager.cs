@@ -47,7 +47,6 @@ public class EmployeeManager : MonoBehaviour
         employeeText.text = "S: " + strength + "\r\nI: " + intelligence + "\r\nM: " + moxie + "\r\nP: " + perception;
         PlayerPrefs.SetInt(empNumber + "Strength", strength);
         PlayerPrefs.SetInt(empNumber + "Intelligence", intelligence);
-        Debug.Log(PlayerPrefs.GetInt(empNumber + "Strength") + " " + PlayerPrefs.GetInt(empNumber + "Intelligence"));
         PlayerPrefs.SetInt(empNumber + "Moxie", moxie);
         PlayerPrefs.SetInt(empNumber + "Perception", perception);
     }
@@ -74,7 +73,6 @@ public class EmployeeManager : MonoBehaviour
             int firstNameIndex = PlayerPrefs.GetInt(empNumber + "FirstName");
             int lastNameIndex = PlayerPrefs.GetInt(empNumber + "LastName");
             int imageIndex = PlayerPrefs.GetInt(empNumber + "Image");
-            Debug.Log(PlayerPrefs.GetInt(empNumber + "Strength") + " " + PlayerPrefs.GetInt(empNumber + "Intelligence"));
             strength = PlayerPrefs.GetInt(empNumber + "Strength");
             intelligence = PlayerPrefs.GetInt(empNumber + "Intelligence");
             moxie = PlayerPrefs.GetInt(empNumber + "Moxie");
@@ -106,6 +104,8 @@ public class EmployeeManager : MonoBehaviour
     public void KillEmployee()
     {
         button.SetActive(true);
+        this.gameObject.GetComponent<SpriteRenderer>().sortingOrder = 0;
+        Debug.Log("Wha");
         PlayerPrefs.DeleteKey(empNumber + "FirstName");
         PlayerPrefs.DeleteKey(empNumber + "Strength");
         PlayerPrefs.DeleteKey(empNumber + "Intelligence");

@@ -88,7 +88,7 @@ public class DateRoomScript : MonoBehaviour
         * @param partner1 The first partner.
         * @param partner2 The second partner.
     */
-    IEnumerator DateRolls()
+    public IEnumerator DateRolls()
     {
         activeDate = true;
         quality = 50;
@@ -115,6 +115,7 @@ public class DateRoomScript : MonoBehaviour
                 int MonsterManagerRollResult = MonsterManagerRoll(partner2);
                 quality += MonsterManagerRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
+                partner2.GetComponent<MonsterManager>().postRollGimmick(partner1);
                 yield return new WaitForSeconds(2.5f);
                 qualityText.text = quality.ToString() + "%";
             }
@@ -130,6 +131,7 @@ public class DateRoomScript : MonoBehaviour
                 int MonsterManagerRollResult = MonsterManagerRoll(partner1);
                 quality += MonsterManagerRollResult;
                 quality = Mathf.Clamp(quality, 0, 100);
+                partner1.GetComponent<MonsterManager>().postRollGimmick(partner2);
                 yield return new WaitForSeconds(2.5f);
                 qualityText.text = quality.ToString() + "%";
             }
@@ -197,6 +199,10 @@ public class DateRoomScript : MonoBehaviour
     private int MonsterManagerRoll(GameObject MonsterManager)
     {
         int roll = Random.Range(0, 100);
+        if(partner1 == null || partner2 == null)
+        {
+            return -1;
+        }
         if (partner1.GetComponent<EmployeeManager>() != null)
         {
              employeeStats = partner1.GetComponent<EmployeeManager>().getStats();
@@ -292,7 +298,6 @@ public class DateRoomScript : MonoBehaviour
                     partner1.GetComponent<EmployeeManager>().roomNumber = 1;
                 } else if(partner1.GetComponent<MonsterManager>() != null)
                 {
-                    partner1.GetComponent<MonsterManager>().activeDate = true;
                     partner1.GetComponent<MonsterManager>().roomNumber = 1;
                 }
                 occupied = true;
@@ -316,7 +321,6 @@ public class DateRoomScript : MonoBehaviour
                     partner2.GetComponent<EmployeeManager>().roomNumber = 1;
                 } else if(partner2.GetComponent<MonsterManager>() != null)
                 {
-                    partner2.GetComponent<MonsterManager>().activeDate = true;
                     partner2.GetComponent<MonsterManager>().roomNumber = 1;
                 }
                 partner2.GetComponent<SpriteRenderer>().flipX = true;
@@ -384,7 +388,7 @@ public class DateRoomScript : MonoBehaviour
     {
         print("Hel");
         if(activeDate == false) {
-            if(slot == 1) {
+            if(slot == 1 && partner1 != null) {
                 startButton.SetActive(false);
                 if(partner1.GetComponent<EmployeeManager>() != null)
                 {
@@ -401,7 +405,7 @@ public class DateRoomScript : MonoBehaviour
                 partner1 = null;
                 //return partner to their normal place
             }
-            else if(slot == 2){
+            else if(slot == 2 && partner2 != null){
                 startButton.SetActive(false);
                 if(partner2.GetComponent<EmployeeManager>() != null)
                 {
@@ -451,8 +455,8 @@ public class DateRoomScript : MonoBehaviour
     public void failDate()
     {
         print("Test Fail");
-        partner1.GetComponent<Animator>().SetBool("Scared", true);
-        partner2.GetComponent<Animator>().SetBool("Scared", true);
+        if(partner1 != null) partner1.GetComponent<Animator>().SetBool("Scared", true);
+        if(partner2 != null) partner2.GetComponent<Animator>().SetBool("Scared", true);
         StopCoroutine(DateRolls());
         quality = 0;
         qualityText.text = quality.ToString() + "%";
@@ -476,8 +480,8 @@ public class DateRoomScript : MonoBehaviour
     public void passDate()
     {
         print("Test pass");
-        partner1.GetComponent<Animator>().SetBool("Kissing", true);
-        partner2.GetComponent<Animator>().SetBool("Kissing", true);
+        if(partner1 != null) partner1.GetComponent<Animator>().SetBool("Kissing", true);
+        if(partner2 != null) partner2.GetComponent<Animator>().SetBool("Kissing", true);
         StopCoroutine(DateRolls());
         quality = 100;
         qualityText.text = quality.ToString() + "%";

@@ -35,6 +35,7 @@ public class MonsterManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        pastDates = new List<GameObject>();
         originalPos = transform.position;
         gameStateScript = gameStateObject.GetComponent<GameStateScript>();
         //sprite = gameObject.transform.Find("MonsterSprite").gameObject;
@@ -87,6 +88,7 @@ public class MonsterManager : MonoBehaviour
                 messagePer = perPKnown.ToString();
             }
             statsText.text = "S I M P\r\n" + messageStrength + " " + messageInt + " " + messageMox + " " + messagePer;
+            StartCoroutine(randomTimeGimmick());
         } else
         {
             sprite.SetActive(false);
@@ -116,6 +118,10 @@ public class MonsterManager : MonoBehaviour
             nameText.gameObject.SetActive(true);
             statsText.gameObject.SetActive(true);
             PlayerPrefs.SetInt("monster"+id, 1);
+            if(id == 2)
+            {
+                StartCoroutine(randomTimeGimmick());
+            }
         }
         
     }
@@ -162,6 +168,7 @@ public class MonsterManager : MonoBehaviour
     IEnumerator randomTimeGimmick()
     {
         int roll = Random.Range(randomBehaviorMin, randomBehaviorMax);
+        Debug.Log(roll);
         yield return new WaitForSeconds(roll);
         switch(id)
         {
@@ -169,12 +176,13 @@ public class MonsterManager : MonoBehaviour
                 //needs profile to change
                 break;
             case 2:
+                Debug.Log("Snake sneakin");
                 if(!activeDate)
                 {
                     List<DateRoomScript> openRooms = new List<DateRoomScript>();
                     for(int i = 0; i < gameStateScript.dateRooms.Length; i ++)
                     {
-                        if(!gameStateScript.dateRooms[i].occupied)
+                        if(!gameStateScript.dateRooms[i].occupied && gameStateScript.dateRooms[i].unlocked)
                         {
                             openRooms.Add(gameStateScript.dateRooms[i]);
                         }
@@ -183,6 +191,8 @@ public class MonsterManager : MonoBehaviour
                     {
                         int i = Random.Range(0, openRooms.Count);
                         openRooms[i].addDatePartner(this.gameObject);
+                        gameObject.transform.position = openRooms[i].gameObject.transform.position;
+                        gameObject.GetComponent<Animator>().SetBool("Talking", true);
                         StartCoroutine(SnakeWait());
                     } else
                     {
@@ -210,7 +220,7 @@ public class MonsterManager : MonoBehaviour
     {
         if(id != 5)
         {
-            if(gameStateScript.monsters[5].unlocked && gameStateScript.monsters[5].datedRecently) return -25;
+            if(gameStateScript.monsters[5].unlocked && !gameStateScript.monsters[5].datedRecently) return -25;
         }
         return 0;
     }
@@ -221,6 +231,8 @@ public class MonsterManager : MonoBehaviour
         {
             if(roomScript.quality >= 95)
             {
+                StopCoroutine(roomScript.DateRolls());
+                Debug.Log("Kill John Lenon");
                 partner.GetComponent<EmployeeManager>().KillEmployee();
                 roomScript.passDate();
             }
