@@ -190,9 +190,11 @@ public class MonsterManager : MonoBehaviour
                     if(openRooms.Count > 0)
                     {
                         int i = Random.Range(0, openRooms.Count);
-                        openRooms[i].addDatePartner(this.gameObject);
+                        
                         gameObject.transform.position = openRooms[i].gameObject.transform.position;
+                        openRooms[i].addDatePartner(this.gameObject);
                         gameObject.GetComponent<Animator>().SetBool("Talking", true);
+                        
                         StartCoroutine(SnakeWait());
                     } else
                     {
